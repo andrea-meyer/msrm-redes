@@ -1,0 +1,74 @@
+/* PIEZA: siempre 1080 px de ancho. Historia 1920 de alto, Feed 1440. */
+#stage{position:relative;width:1080px;height:1440px;overflow:hidden;font-family:Figtree,sans-serif;background:var(--f);color:var(--t);--arr:84px;--aba:76px;line-height:1.3}
+#stage.historia{height:1920px;--arr:250px;--aba:300px}
+#stage *{box-sizing:border-box}
+#stage.salvia{--f:#b5c6bc;--f2:#c6d3ca;--f3:#d6e0da;--t:#23463a;--a:#96265a;--p:#ffffff;--pt:#23463a}
+#stage.crema{--f:#fbf8f2;--f2:#f4eee3;--f3:#eaf0ea;--t:#274a3b;--a:#b03a70;--p:#5f8773;--pt:#ffffff}
+#stage.rosa{--f:#f3dcda;--f2:#f8e8e6;--f3:#fbf1ee;--t:#274a3b;--a:#a83268;--p:#ffffff;--pt:#23463a}
+#stage.verde{--f:#4c7362;--f2:#567e6c;--f3:#628a77;--t:#fbf8f2;--a:#f7cdd8;--p:#fbf8f2;--pt:#23463a}
+#stage .curva{position:absolute;border-radius:50%}
+#stage .c1{width:1250px;height:1250px;left:380px;top:-420px;background:linear-gradient(200deg,var(--f2),var(--f) 85%)}
+#stage .c2{width:1300px;height:1300px;left:-860px;bottom:-380px;background:linear-gradient(60deg,var(--f3),var(--f) 95%)}
+#stage img{display:block}
+#stage .flor{position:absolute}
+#stage .ph{position:absolute;overflow:hidden;background:var(--f3)}
+#stage .ph img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+#stage .ph.vacia{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--t);opacity:.8}
+/* el texto está en em: ajustar() achica --k hasta que entra */
+#stage .txt{position:absolute;display:flex;flex-direction:column;font-size:calc(var(--k,1)*100px)}
+#stage .vol{font-size:.26em;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.3em}
+#stage .tit{font-size:.92em;font-weight:500;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+#stage .tit em{font-family:Cormorant,serif;font-style:italic;font-weight:500;font-size:1.2em;line-height:.88;letter-spacing:-.01em;color:var(--a)}
+#stage .baj{font-size:.42em;line-height:1.35;margin-top:.85em;text-wrap:balance}
+#stage .firma{position:absolute;height:92px}
+#stage .dir{font-size:30px;line-height:1.35;font-weight:500}
+#stage .pie{position:absolute;left:92px;right:92px;bottom:var(--aba);display:flex;align-items:center;justify-content:space-between;gap:30px}
+#stage .pie img{height:122px;margin-left:-6px}
+#stage .pie .dir{text-align:right}
+/* floral */
+#stage.floral .flor{right:-6px;top:-6px;width:470px}
+#stage.floral .txt{left:92px;width:760px;top:calc(var(--arr) + 210px);bottom:calc(var(--aba) + 170px);justify-content:flex-end}
+#stage.historia.floral .flor{width:640px}
+#stage.historia.floral .txt{top:640px;width:800px;bottom:calc(var(--aba) + 210px)}
+/* arco */
+#stage.arco .ph{left:190px;width:700px;top:var(--arr);height:720px;border-radius:350px 350px 0 0}
+#stage.arco .aro{position:absolute;left:166px;width:748px;top:calc(var(--arr) - 24px);height:744px;border-radius:374px 374px 0 0;border:2px solid var(--a);border-bottom:0;opacity:.55}
+#stage.arco .flor{width:185px;left:84px;top:calc(var(--arr) + 440px);transform:scaleX(-1) rotate(-14deg)}
+#stage.arco .flor.b{left:auto;right:66px;top:calc(var(--arr) + 465px);width:215px;transform:rotate(12deg) scaleX(-1)}
+#stage.arco .txt{left:92px;right:92px;top:calc(var(--arr) + 768px);bottom:calc(var(--aba) + 136px);text-align:center;justify-content:center}
+#stage.historia.arco .ph{height:760px}#stage.historia.arco .aro{height:784px}
+#stage.historia.arco .txt{top:1050px}
+#stage.arco .pie,#stage.frase .pie{justify-content:center}
+/* foto */
+#stage.entera .ph{inset:0}
+#stage.entera .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,58,46,.0) 34%,rgba(28,58,46,.72) 66%,rgba(28,58,46,.94))}
+#stage.entera{color:#fbf8f2;--a:#f7cdd8}
+#stage.entera .txt{left:92px;right:92px;height:620px;bottom:calc(var(--aba) + 160px);justify-content:flex-end}
+/* tarjeta */
+#stage.tarjeta .flor{right:-6px;top:-6px;width:400px}
+#stage.tarjeta .flor.b{right:auto;top:auto;left:-6px;bottom:-6px;width:270px;transform:rotate(180deg)}
+#stage.historia.tarjeta .flor{width:430px}#stage.historia.tarjeta .flor.b{width:380px}
+#stage.tarjeta .ph{width:380px;height:380px;border-radius:50%;left:350px;top:var(--arr);border:10px solid #fbf8f2}
+#stage.tarjeta .txt{left:130px;right:130px;top:calc(var(--arr) + 410px);height:350px;justify-content:center;text-align:center}
+#stage.tarjeta .card{position:absolute;left:130px;right:130px;top:calc(var(--arr) + 790px);background:#fff;color:#23463a;border-radius:34px;padding:46px 40px;text-align:center}
+#stage.tarjeta .card b{display:block;font-weight:600;font-size:43px;line-height:1.2}
+#stage.tarjeta .card span{display:block;font-size:34px;margin-top:10px}
+#stage.tarjeta .card .esp{color:#96265a;font-family:Cormorant,serif;font-style:italic;font-size:41px;font-weight:600;margin-top:4px}
+#stage.tarjeta .sello{position:absolute;right:84px;bottom:var(--aba);width:186px}
+#stage.tarjeta.feed .sello{bottom:22px;width:172px}
+/* puntos */
+#stage.puntos .flor{right:-6px;top:-6px;width:330px}
+#stage.historia.puntos .flor{width:430px}
+#stage.puntos .txt{left:92px;right:92px;top:var(--arr);bottom:calc(var(--aba) + 160px);justify-content:center}
+#stage.historia.puntos .txt{top:520px}
+#stage.puntos .tit,#stage.puntos .baj{max-width:7.0em}
+#stage.puntos .tit{font-size:.82em;max-width:8.6em}#stage.puntos .baj{max-width:17em}
+#stage.puntos ol{list-style:none;margin:.55em 0 0;padding:0}
+#stage.puntos li{display:flex;align-items:center;gap:.7em;font-size:.44em;line-height:1.25;padding:.62em 0;border-top:2px solid color-mix(in srgb,var(--t) 22%,transparent)}
+#stage.puntos li b{font-family:Cormorant,serif;font-style:italic;font-weight:500;font-size:2em;line-height:.8;color:var(--a);width:.75em;flex:none}
+/* frase */
+#stage.frase .pie{flex-direction:column;gap:14px}#stage.frase .pie img{height:220px;margin:0}
+#stage.frase .txt{left:120px;right:120px;top:calc(var(--arr) + 110px);bottom:calc(var(--aba) + 280px);text-align:center;justify-content:center}
+#stage.frase .tit{font-size:1.0em;line-height:1.1}
+#stage.frase .flor{width:270px;right:80px;top:var(--arr);transform:rotate(20deg)}
+#stage.frase .flor.b{right:auto;left:70px;top:auto;bottom:calc(var(--aba) + 90px);width:250px;transform:rotate(200deg)}

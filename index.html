@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dra. Romero Meyer · Generador de Redes</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#fbf8f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dra. Redes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/logo/icon-192.png">
+<link rel="icon" href="assets/logo/icon-192.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="pieza.css">
+</head>
+<body>
+<header class="top">
+  <img src="assets/logo/firma-verde.svg" alt="Dra. Romero Meyer">
+  <button id="b-nueva" hidden>Nueva</button>
+  <button data-abrir="m-config"><span class="dot" id="dot"></span><span id="lbl-ia">Conectar IA</span></button>
+</header>
+<main>
+  <section id="p1">
+    <h1>¿De qué querés <i>hablar</i> hoy?</h1>
+    <p class="sub">Elegí un tema o contalo con tus palabras.</p>
+    <div class="areas" id="areas"></div>
+    <div class="campo"><span class="etq">Temas</span><div class="chips" id="temas"></div></div>
+    <div class="campo"><label for="historia">¿Qué querés contar? <small>(opcional)</small></label>
+      <textarea id="historia" rows="3" autocomplete="off" placeholder="Ej.: que consulten si el dolor no las deja hacer su rutina"></textarea></div>
+    <div class="campo"><span class="etq">Formato</span><div class="seg" data-seg="formato"><button data-v="feed">Feed 3:4</button><button data-v="historia">Historia 9:16</button></div></div>
+    <div class="aviso" id="err-1" hidden></div>
+    <div class="campo"><button class="btn pri" id="b-crear">Escribir con Gemini</button>
+    <button class="btn" id="b-ejemplo">Usar el texto de ejemplo</button></div>
+  </section>
+
+  <section id="p2" hidden>
+    <div class="vista"><div class="marco" id="marco"><div id="frame"><div id="stage"></div></div></div><p class="chico" id="pista"></p></div>
+    <div>
+      <div class="tabs" id="tabs"><button data-tab="diseno">Diseño</button><button data-tab="imagen">Imagen</button><button data-tab="textos">Textos</button><button data-tab="publicar">Publicación</button></div>
+
+      <div data-panel="diseno">
+        <div class="disenos" id="disenos"></div>
+        <div class="campo"><span class="etq">Color</span><div class="tonos" id="tonos"></div></div>
+        <div class="campo"><span class="etq">Formato</span><div class="seg" data-seg="formato"><button data-v="feed">Feed 3:4</button><button data-v="historia">Historia 9:16</button></div></div>
+        <div class="campo"><button class="sw" role="switch" id="sw-datos"><span>Mostrar dirección</span><i></i></button>
+        <button class="link" data-abrir="m-datos">Editar mis datos</button></div>
+      </div>
+
+      <div data-panel="imagen" hidden>
+        <div class="fotos" id="fotos"></div>
+        <div class="fila" style="margin-top:12px"><button class="btn fino" id="b-subir">Subir foto</button><button class="btn fino" id="b-camara">Sacar foto</button></div>
+        <input type="file" id="f-subir" accept="image/*" hidden><input type="file" id="f-camara" accept="image/*" capture="environment" hidden>
+        <div class="campo"><label for="escena">Crear una foto con Gemini</label>
+          <textarea id="escena" rows="2" autocomplete="off" placeholder="Describí qué se ve"></textarea>
+          <div class="chips" id="escenas" style="margin-top:8px"></div>
+          <div class="fila" style="margin-top:12px"><button class="btn fino pri" id="b-foto">Crear foto</button><button class="btn fino" id="b-foto-app">Pedirla en la app de Gemini</button></div></div>
+        <div class="campo" id="caja-retoque"><span class="etq">Retocar la foto elegida</span><div class="chips" id="retoques"></div>
+          <div class="fila" style="margin-top:8px"><input type="text" id="cambio" autocomplete="off" placeholder="O decile qué cambiar" style="flex:1;width:auto;min-width:0"><button class="btn fino" id="b-cambio">Retocar</button></div></div>
+        <div class="aviso" id="err-foto" hidden></div>
+      </div>
+
+      <div data-panel="textos" hidden>
+        <div class="cab"><span class="etq">Título</span><button class="btn fino" data-gen="pieza">Otras ideas</button></div>
+        <div class="aviso" id="err-pieza" hidden style="margin:0 0 10px"></div>
+        <div class="chips" id="ops-titulo" style="margin-bottom:8px"></div>
+        <textarea id="titulo" rows="2" autocomplete="off" aria-label="Título"></textarea>
+        <p class="chico" style="margin:8px 0 6px">Tocá las palabras que querés destacar</p><div class="chips pal" id="palabras"></div>
+        <div class="campo"><label for="bajada">Frase de apoyo</label><div class="chips" id="ops-bajada" style="margin-bottom:8px"></div><input type="text" id="bajada" autocomplete="off"></div>
+        <div class="campo"><label for="puntos">Puntos <small>(uno por renglón, para el diseño Puntos)</small></label><textarea id="puntos" rows="4" autocomplete="off"></textarea></div>
+        <div class="campo"><label for="volanta">Texto arriba del título</label><input type="text" id="volanta" autocomplete="off"></div>
+      </div>
+
+      <div data-panel="publicar" hidden>
+        <div class="cab"><label class="etq" for="copy">Texto para la publicación</label><button class="btn fino" data-gen="publicacion">Otra versión</button></div>
+        <div class="aviso" id="err-publicacion" hidden style="margin:0 0 10px"></div>
+        <div class="chips" id="ops-copy" style="margin-bottom:8px"></div>
+        <textarea id="copy" rows="11" autocomplete="off"></textarea>
+        <div class="campo"><span class="etq">Hashtags <small>(tocá para sacar o poner)</small></span><div class="chips" id="hashtags"></div>
+          <div class="fila" style="margin-top:8px"><input type="text" id="mas-hash" autocomplete="off" placeholder="Sumar otro" style="flex:1;width:auto;min-width:0"><button class="btn fino" id="b-hash">Sumar</button></div></div>
+        <div class="campo"><label for="alt">Texto alternativo <small>(accesibilidad)</small></label><textarea id="alt" rows="2" autocomplete="off"></textarea></div>
+        <p class="aviso ok">Leé todo antes de publicar. Los textos son un borrador y la última palabra es tuya.</p>
+      </div>
+
+      <div class="acc"><button class="btn pri" id="b-guardar">Guardar imagen</button><button class="btn" id="b-copiar">Copiar texto</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="m-config" hidden><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="t-config">
+  <div class="cab"><h2 id="t-config">Conectar con Gemini</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></div>
+  <p>Se usa tu cuenta personal de Google. Se hace una sola vez en cada celular.</p>
+  <ol><li><a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Abrí Google AI Studio</a> y entrá con tu cuenta.</li><li>Tocá “Crear clave de API” y copiala.</li><li>Pegala acá.</li></ol>
+  <label class="etq" for="clave">Clave</label><input type="password" id="clave" autocomplete="off" spellcheck="false">
+  <div class="aviso ok" id="est-config" hidden></div>
+  <button class="btn pri" id="b-clave">Guardar y probar</button>
+  <button class="btn" id="b-desconectar" hidden>Desconectar</button>
+  <p class="chico" style="margin-top:14px">La clave queda guardada solo en este celular. Sin clave también podés usar la app de Gemini: te armamos el pedido para copiar y pegar.</p>
+</div></div>
+
+<div class="modal" id="m-textos" hidden><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="t-textos">
+  <div class="cab"><h2 id="t-textos">Textos con la app de Gemini</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></div>
+  <ol><li>Copiá el pedido y pegalo en Gemini.</li><li>Copiá toda la respuesta.</li><li>Volvé y pegala acá.</li></ol>
+  <button class="btn pri" id="b-pedido">Copiar pedido y abrir Gemini</button>
+  <div class="campo"><label for="respuesta">Respuesta de Gemini</label><textarea id="respuesta" rows="5" autocomplete="off"></textarea></div>
+  <div class="aviso" id="err-resp" hidden></div>
+  <button class="btn" id="b-respuesta">Usar esta respuesta</button>
+  <button class="link" data-abrir="m-config">Prefiero conectar mi cuenta y que sea automático</button>
+</div></div>
+
+<div class="modal" id="m-foto" hidden><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="t-foto">
+  <div class="cab"><h2 id="t-foto">Foto con la app de Gemini</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></div>
+  <ol><li>Enviá el pedido. También queda copiado, por si hay que pegarlo.</li><li>Guardá en el celular la imagen que te devuelve.</li><li>Volvé y subila acá.</li></ol>
+  <button class="btn pri" id="b-enviar">Enviar a Gemini</button>
+  <button class="btn" id="b-subir-2">Subir la foto de Gemini</button>
+</div></div>
+
+<div class="modal" id="m-datos" hidden><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="t-datos">
+  <div class="cab"><h2 id="t-datos">Mis datos</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></div>
+  <div class="campo" style="margin-top:0"><label for="d-direccion">Dirección</label><input type="text" id="d-direccion" data-dato="direccion" autocomplete="off"></div>
+  <div class="campo"><label for="d-horario">Días y horarios</label><input type="text" id="d-horario" data-dato="horario" autocomplete="off"></div>
+  <div class="campo"><label for="d-matricula">Matrícula <small>(ej.: MP 00000)</small></label><input type="text" id="d-matricula" data-dato="matricula" autocomplete="off"></div>
+  <button class="btn pri" data-cerrar>Listo</button>
+</div></div>
+<div id="toast" role="status"></div>
+
+<!-- ?t= evita que quede una copia vieja del contenido -->
+<script>document.write('<script src="marca.js?t='+Date.now()+'"><\/script><script src="gemini.js?t='+Date.now()+'"><\/script>');</script>
+<script src="assets/lib/html-to-image.min.js"></script>
+<script>document.write('<script src="app.js?t='+Date.now()+'"><\/script>');</script>
+</body>
+</html>

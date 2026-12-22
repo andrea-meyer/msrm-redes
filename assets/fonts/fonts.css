@@ -1,0 +1,4 @@
+/* Locales, para que la exportación a JPG las incluya. Figtree y Cormorant Garamond: licencia OFL. */
+@font-face{font-family:'Figtree';src:url('Figtree.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant';src:url('Cormorant.woff2') format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant';src:url('Cormorant-Italic.woff2') format('woff2');font-weight:400 600;font-style:italic;font-display:swap}
