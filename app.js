@@ -210,7 +210,7 @@ async function foto(pedido, conBase, app) {
   catch (e) { if (de === S) error('err-foto', e.message || 'No se pudo crear la foto.'); }
   finally { ocupado.foto = false; bs.forEach(b => { b.disabled = false; b.classList.remove('girando'); }); if (S.paso === 2) $('pista').textContent = $('st-foto') ? 'Arrastrá la foto para acomodarla' : ''; }
 }
-const movil = matchMedia('(pointer:coarse)').matches;
+const movil = matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|iPod/.test(navigator.userAgent); // algunos Samsung no dicen que son táctiles
 function bajar(blob, nombre) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); }
 async function enviarApp() {
   const { pedido, conBase } = pedidoApp; copiar(pedido);

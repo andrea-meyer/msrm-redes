@@ -66,6 +66,22 @@ textarea::placeholder,input::placeholder{color:#7c8b83}
 .sw[aria-checked=true] i{background:var(--verde)}.sw[aria-checked=true] i:after{left:21px}
 .acc{position:sticky;bottom:0;background:var(--crema);padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;margin-top:18px;border-top:1px solid var(--linea);z-index:5}.acc .btn{margin:0}.acc .btn:last-child{width:auto;white-space:nowrap}
 @media(min-width:860px){#p2{grid-template-columns:minmax(0,1fr) 440px;gap:36px;align-items:start}.vista{position:sticky;top:80px}.marco{height:calc(100dvh - 150px)}}
+.dos{display:flex;gap:8px}.dos .btn{margin:0;padding:0 14px}.dos .btn:first-child{flex:1.5}.dos .btn:last-child{flex:1}
+/* celular: todo más bajo para que entre en la pantalla */
+@media(max-width:859px){
+.top{padding:calc(6px + env(safe-area-inset-top)) 14px 6px}.top img{height:34px}.top button{min-height:38px}
+main{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+h1{font-size:24px;margin-bottom:2px}.sub{font-size:14.5px}
+.campo{margin-top:14px}.campo>label,.etq{margin-bottom:6px;font-size:14.5px}
+.areas{gap:7px;margin-top:10px}.areas button{min-height:40px;padding:4px 13px;border-radius:12px;font-size:15px}
+.chips{gap:6px}.chips button{min-height:36px;padding:4px 12px;font-size:14.5px}
+input[type=text],input[type=password],textarea,select{padding:8px 12px;line-height:1.35}
+.seg button{min-height:38px}.btn{min-height:46px}.btn.fino{min-height:38px}
+#p2{gap:8px}.tabs{margin-bottom:12px}.tabs button{min-height:42px}
+.disenos{gap:7px}.disenos button{padding:6px}.disenos svg{height:42px;margin-bottom:3px}
+.tonos{gap:7px}.tonos button{min-height:38px;padding:3px 11px 3px 4px;font-size:14px;gap:6px}.tonos i{width:26px;height:26px}
+.acc{padding-top:8px;margin-top:12px}
+}
 /* modales */
 .modal{position:fixed;inset:0;background:rgba(30,50,41,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .hoja{background:var(--crema);width:100%;max-width:520px;max-height:90dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
