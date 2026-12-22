@@ -251,7 +251,8 @@ function pintarIA() { const c = !!GEM.clave(); $('dot').classList.toggle('on', c
 async function conectar() {
   const k = $('clave').value.trim(), e = $('est-config'), b = $('b-clave'); e.hidden = false; if (!k) { e.textContent = 'Pegá la clave primero.'; return; }
   e.textContent = 'Probando la clave…'; b.disabled = true;
-  try { const m = await GEM.conectar(k); e.textContent = m.imagen ? 'Conectada. Ya podés crear textos y fotos.' : 'Conectada para textos. Las fotos se piden en la app de Gemini.'; pintarIA(); }
+  try { const m = await GEM.conectar(k); e.textContent = m.imagen ? 'Conectada. Ya podés crear textos y fotos.' : 'Conectada para textos. Las fotos se piden en la app de Gemini.'; pintarIA();
+    setTimeout(() => { if (!$('m-config').hidden) { cerrar(); toast('Gemini conectado'); } }, m.imagen ? 1200 : 2800); }
   catch (x) { e.textContent = x.message; } finally { b.disabled = false; }
 }
 
