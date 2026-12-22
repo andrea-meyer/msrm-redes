@@ -67,11 +67,13 @@ window.MSRM_MARCA = {
 // ÁREAS Y TEMAS → primera pantalla
 // - diseno / tono: con qué diseño arranca (floral, puntos, frase, arco, entera, tarjeta)
 //   y qué color (salvia, crema, rosa, verde).
+// - "mas": temas sugeridos sin texto de ejemplo (los escribe Gemini). Se pueden sumar o sacar.
 // - Cada tema trae textos de ejemplo, que se pueden usar sin Gemini.
 // -------------------------------------------------------------------------
 window.MSRM_AREAS = [
   { id: 'gineco', label: 'Ginecología', diseno: 'floral', tono: 'salvia',
     escenas: ['Flores rosadas y hojas verdes sobre una mesa clara con luz de ventana', 'Mujer adulta sonriendo junto a una ventana, luz suave', 'Agenda abierta, taza de té y una flor sobre lino'],
+    mas: ['Climaterio', 'Endometriosis', 'Ovario poliquístico', 'Infecciones vaginales', 'Infecciones de transmisión sexual', 'Salud mamaria', 'Miomas', 'Sangrado irregular', 'DIU e implante', 'Vacuna contra el HPV', 'Suelo pélvico', 'Incontinencia urinaria', 'Planificar un embarazo', 'Salud ósea', 'Adolescencia'],
     temas: [
       { id: 'control', label: 'Control anual', titulo: 'Tu control anual **también es cuidarte**', bajada: 'Una vez al año, aunque te sientas bien.',
         puntos: ['Revisar tu salud ginecológica', 'Ver qué estudios te corresponden', 'Hacer todas tus preguntas'],
@@ -91,6 +93,7 @@ window.MSRM_AREAS = [
     ] },
   { id: 'sexo', label: 'Sexología', diseno: 'arco', tono: 'rosa',
     escenas: ['Pareja adulta tomada de la mano, plano cercano de las manos, luz cálida', 'Sábanas de lino claro con una rama de flores rosadas', 'Dos tazas de café y flores en una mesa, luz de mañana'],
+    mas: ['Sexualidad en el climaterio', 'Orgasmo', 'Sequedad y lubricación', 'Vaginismo', 'Sexualidad después del parto', 'Autoconocimiento', 'Consentimiento', 'Mitos sobre sexualidad', 'Sexualidad en la adultez mayor', 'Diversidad', 'Rutina en la pareja'],
     temas: [
       { id: 'deseo', label: 'Deseo', titulo: 'El deseo **cambia**, y está bien', bajada: 'Entenderlo es empezar a cuidarlo.',
         puntos: ['Estrés y cansancio', 'Cambios hormonales', 'El vínculo y la comunicación'],
@@ -107,6 +110,7 @@ window.MSRM_AREAS = [
     ] },
   { id: 'tcc', label: 'Terapia cognitiva', diseno: 'puntos', tono: 'crema',
     escenas: ['Cuaderno abierto y lapicera junto a una planta, luz de mañana', 'Mujer adulta respirando con calma frente a una ventana', 'Sillón claro, manta y una planta en un rincón tranquilo'],
+    mas: ['Estrés', 'Insomnio', 'Pensamientos automáticos', 'Autoexigencia', 'Culpa', 'Poner límites', 'Duelo', 'Cambiar hábitos', 'Comunicación asertiva', 'Ansiedad en el climaterio'],
     temas: [
       { id: 'que-es-tcc', label: '¿Qué es?', titulo: 'Pensar, sentir, **actuar**', bajada: 'Así trabaja la terapia cognitiva conductual.',
         puntos: ['Reconocer lo que pensás', 'Entender cómo te hace sentir', 'Probar nuevas formas de actuar'],
@@ -120,6 +124,7 @@ window.MSRM_AREAS = [
     ] },
   { id: 'consultorio', label: 'Consultorio', diseno: 'tarjeta', tono: 'salvia',
     escenas: ['Consultorio luminoso y blanco con una planta y flores rosadas', 'Escritorio ordenado con flores, luz natural'],
+    mas: ['Cómo pedir turno', 'Qué traer a la consulta', 'Turnos disponibles', 'Cambio de horario', 'Vacaciones', 'Confidencialidad'],
     temas: [
       { id: 'turnos', label: 'Turnos y horarios', titulo: 'Ginecología **y sexología**', bajada: 'Reservá tu turno por mensaje.', puntos: ['Control ginecológico', 'Sexología clínica', 'Terapia cognitiva conductual'],
         copy: 'Te espero en el consultorio 🌸\n\n📍 Espora 43, Ramos Mejía\n📅 Lunes de 13:30 a 16:30 h\n\nGinecología, sexología clínica y terapia cognitiva conductual, en un espacio de escucha y sin juicios.\n\nPedí tu turno por mensaje directo.' },
@@ -130,6 +135,7 @@ window.MSRM_AREAS = [
     ] },
   { id: 'fechas', label: 'Fechas especiales', diseno: 'floral', tono: 'verde',
     escenas: ['Ramo de flores rosadas y hojas verdes sobre fondo salvia', 'Grupo de mujeres adultas de distintas edades sonriendo al aire libre'],
+    mas: ['14 de marzo: endometriosis', '28 de mayo: salud de las mujeres', '26 de septiembre: anticoncepción', '18 de octubre: menopausia', '25 de noviembre: no más violencia', '1 de diciembre: VIH', 'Día de la Madre', 'Fin de año'],
     temas: [
       { id: '8m', label: '8 de marzo', titulo: 'Tu salud **es un derecho**', bajada: '8 de marzo · Día Internacional de la Mujer', puntos: ['Información clara', 'Atención sin juicios', 'Decisiones propias'],
         copy: '8 de marzo, Día Internacional de la Mujer 💗\n\nCuidar la salud también es un derecho: recibir información clara, atención sin juicios y poder decidir sobre el propio cuerpo.\n\nHoy y todos los días.' },
@@ -140,6 +146,7 @@ window.MSRM_AREAS = [
     ] },
   { id: 'frase', label: 'Frase', diseno: 'frase', tono: 'crema',
     escenas: ['Rama de flores rosadas sobre papel color crema'],
+    mas: ['Autocuidado', 'Amor propio', 'Confianza', 'Descanso', 'Placer sin culpa', 'Nuevos comienzos'],
     temas: [
       { id: 'escuchar', label: 'Escuchar tu cuerpo', titulo: 'Escuchar tu cuerpo **es una forma de quererte**', bajada: '', puntos: [], copy: 'Escuchar tu cuerpo es una forma de quererte 🌸\n\n¿Qué te está pidiendo hoy?' },
       { id: 'sin-tabu', label: 'Sin tabúes', titulo: 'Lo que se nombra **deja de dar miedo**', bajada: '', puntos: [], copy: 'Lo que se nombra deja de dar miedo 🌿\n\nPreguntar, contar y pedir ayuda también es cuidar la salud. Acá podés hacerlo sin juicios.' }

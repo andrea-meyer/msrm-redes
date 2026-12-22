@@ -25,9 +25,10 @@
 <main>
   <section id="p1">
     <h1>¿De qué querés <i>hablar</i> hoy?</h1>
-    <p class="sub">Elegí un tema o contalo con tus palabras.</p>
+    <p class="sub">Elegí un tema o escribí el tuyo.</p>
     <div class="areas" id="areas"></div>
-    <div class="campo"><span class="etq">Temas</span><div class="chips" id="temas"></div></div>
+    <div class="campo"><span class="etq">Temas</span><div class="chips" id="temas"></div>
+      <input type="text" id="tema-libre" autocomplete="off" maxlength="80" aria-label="Otro tema" placeholder="¿Otro tema? Escribilo acá" style="margin-top:8px"></div>
     <div class="campo"><label for="historia">¿Qué querés contar? <small>(opcional)</small></label>
       <textarea id="historia" rows="2" autocomplete="off" placeholder="Ej.: que consulten si el dolor no las deja hacer su rutina"></textarea></div>
     <div class="campo"><div class="seg" data-seg="formato" role="group" aria-label="Formato"><button data-v="feed">Feed 3:4</button><button data-v="historia">Historia 9:16</button></div></div>

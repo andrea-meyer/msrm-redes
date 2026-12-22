@@ -12,7 +12,7 @@ const DISENOS = [
 const TONOS = [['salvia', 'Salvia', '#b5c6bc'], ['crema', 'Crema', '#fbf8f2'], ['rosa', 'Rosa', '#f3dcda'], ['verde', 'Verde', '#4c7362']];
 
 // ---------- Estado ----------
-const inicial = () => ({ paso: 1, tab: 'diseno', area: AREAS[0].id, tema: AREAS[0].temas[0].id, historia: '', formato: 'feed',
+const inicial = () => ({ paso: 1, tab: 'diseno', area: AREAS[0].id, tema: AREAS[0].temas[0].id, temaLibre: '', historia: '', formato: 'feed',
   diseno: 'floral', tono: 'salvia', foto: '', encuadre: { x: 50, y: 50 }, conDatos: true,
   volanta: '', titulo: '', titulos: [], bajada: '', bajadas: [], puntos: [], copy: '', copys: [], hashtags: [] });
 let S = inicial(), datos = { ...M.datos }, propia = null, pedidoApp = null;
@@ -59,7 +59,7 @@ const PARTES = { pieza: ['titulos', 'bajadas', 'puntos'], publicacion: ['copys',
 const lst = { type: 'ARRAY', items: { type: 'STRING' } }, ESQ = { titulos: lst, bajadas: lst, puntos: lst, copys: lst, hashtags: lst };
 function pedidoTextos(claves) {
   const t = tema(), escrito = S.paso === 2 && S.titulo;
-  return [`Necesito textos para ${S.formato === 'feed' ? 'un post' : 'una historia'} de Instagram.`, `Área: ${area().label}.`, t ? `Tema: ${t.label}.` : '',
+  return [`Necesito textos para ${S.formato === 'feed' ? 'un post' : 'una historia'} de Instagram.`, `Área: ${area().label}.`, t ? `Tema: ${t.label}.` : S.temaLibre.trim() ? `Tema: ${S.temaLibre.trim()}.` : '',
     S.historia.trim() ? `Lo que ella quiere contar: ${S.historia.trim()}` : '', escrito && !claves.includes('titulos') ? `El título de la imagen es: ${S.titulo.replace(/\*/g, '')}.` : '',
     escrito && claves.includes('titulos') ? `Proponé algo distinto de: ${S.titulos.concat(S.titulo).join(' / ').replace(/\*/g, '')}.` : '',
     `La imagen: ${S.foto && DISENOS.find(d => d.id === S.diseno).foto ? 'una foto con el título' : 'una placa con flores en acuarela y el título'}.`, '', 'Devolvé:', ...claves.map(k => DEV[k])].filter((x, i) => x || i > 5).join('\n');
@@ -97,14 +97,17 @@ function arranque() { // diseño, color y textos de ejemplo del tema elegido
   ponerHashtags(M.hashtagsSugeridos.slice(0, 5));
   if (t?.foto) elegirFoto(t.foto, false); else if (S.foto !== 'propia') elegirFoto(S.diseno === 'tarjeta' ? 'dra-escritorio' : 'consultorio-ventana', false);
 }
+let masTemas = false;
 function pintar1() {
   chips('areas', AREAS.map(a => [a.id, a.label]), S.area, 'area');
-  chips('temas', [...area().temas.map(t => [t.id, t.label]), ['otro', 'Otro tema']], S.tema, 'tema');
+  chips('temas', area().temas.map(t => [t.id, t.label]), S.tema, 'tema');
+  $('temas').innerHTML += (masTemas ? area().mas.map((m, i) => `<button data-mas="${i}" class="${m === S.temaLibre ? 'on' : ''}">${esc(m)}</button>`).join('') : '') + `<button class="mas" id="b-mas" aria-expanded="${masTemas}">${masTemas ? 'Ver menos' : '+ Más temas'}</button>`;
+  $('tema-libre').value = S.temaLibre; $('tema-libre').classList.toggle('on', !!S.temaLibre.trim());
   $('historia').value = S.historia; $('b-ejemplo').hidden = !tema(); pintarSeg();
 }
 async function crear() {
   error('err-1');
-  if (!tema() && !S.historia.trim()) { error('err-1', 'Contá en pocas palabras de qué querés hablar.'); $('historia').focus(); return; }
+  if (!tema() && !S.temaLibre.trim() && !S.historia.trim()) { error('err-1', 'Elegí un tema o escribí el tuyo.'); $('tema-libre').focus(); return; }
   if (!GEM.clave()) { arranque(); guardar(); abrir('m-textos'); return; }
   arranque(); const de = S, resto = generar('publicacion'), r = await generar('pieza');
   if (de !== S) return;
@@ -285,8 +288,10 @@ async function instalar() {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (e.target.classList.contains('modal')) return cerrar(); if (!b) return; const d = b.dataset;
   if (d.abrir) return abrir(d.abrir); if ('cerrar' in d) return cerrar();
-  if (d.area) { S.area = d.area; S.tema = area().temas[0].id; error('err-1'); guardar(); return pintar1(); }
-  if (d.tema) { S.tema = d.tema; error('err-1'); guardar(); return pintar1(); }
+  if (d.area) { S.area = d.area; S.tema = area().temas[0].id; S.temaLibre = ''; masTemas = false; error('err-1'); guardar(); return pintar1(); }
+  if (b.id === 'b-mas') { masTemas = !masTemas; return pintar1(); }
+  if (d.mas) { S.tema = 'otro'; S.temaLibre = area().mas[+d.mas]; error('err-1'); guardar(); return pintar1(); }
+  if (d.tema) { S.temaLibre = ''; S.tema = d.tema; error('err-1'); guardar(); return pintar1(); }
   if (d.v) { S[b.parentNode.dataset.seg] = d.v; guardar(); return S.paso === 2 ? pintar2() : pintarSeg(); }
   if (d.tab) { S.tab = d.tab; guardar(); return pintarControles(); }
   if (d.diseno) { S.diseno = d.diseno; if (d.diseno === 'tarjeta' && S.foto.startsWith('consultorio')) elegirFoto('dra-escritorio', false); guardar(); return pintar2(); }
@@ -315,6 +320,9 @@ on('b-respuesta', () => { try { const r = GEM.parsear($('respuesta').value); if 
 on('b-guardar', guardarImagen); on('b-copiar', async () => toast(await copiar(textoFinal()) ? 'Texto copiado' : 'No pude copiar el texto'));
 const sumarHash = () => { const v = new Set(S.hashtags.map(h => h.t.toLowerCase())); hashtagsDe($('mas-hash').value).forEach(t => { if (!v.has(t.toLowerCase())) S.hashtags.push({ t, on: true }); }); $('mas-hash').value = ''; guardar(); pintarHash(); };
 on('b-hash', sumarHash); $('mas-hash').addEventListener('keydown', e => { if (e.key === 'Enter') sumarHash(); });
+$('tema-libre').addEventListener('input', e => { // escribir un tema propio reemplaza al elegido; si se borra, vuelve el primero
+  S.temaLibre = e.target.value; const hay = !!S.temaLibre.trim(); S.tema = hay ? 'otro' : area().temas[0].id; error('err-1'); guardar();
+  $$('#temas button').forEach(b => b.classList.toggle('on', b.dataset.tema === S.tema)); e.target.classList.toggle('on', hay); $('b-ejemplo').hidden = hay; });
 $('historia').addEventListener('input', e => { S.historia = e.target.value; guardar(); });
 ['titulo', 'bajada', 'volanta', 'puntos', 'copy'].forEach(k => $(k).addEventListener('input', e => {
   if (k === 'titulo') escribirTitulo(e.target.value); else S[k] = k === 'puntos' ? e.target.value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 5) : e.target.value; guardar(); if (k === 'titulo') pintarPalabras(); if (k !== 'copy') pintarStage(); }));
