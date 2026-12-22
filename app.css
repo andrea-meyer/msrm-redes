@@ -12,7 +12,8 @@ h1 i,h2 i{font-family:Cormorant,serif;font-size:1.18em;font-weight:500;line-heig
 h2{font-size:21px;font-weight:500;margin:0 0 10px;line-height:1.2}
 p{margin:0}.sub{color:var(--suave);font-size:15px}.chico{font-size:13.5px;color:var(--suave)}
 .top{position:sticky;top:0;z-index:20;background:var(--crema);display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--linea)}
-.top img{height:36px;margin-right:auto;min-width:0}
+.top img{height:36px;margin-right:auto;min-width:0;object-fit:contain;object-position:left}
+@media(max-width:430px){.top button{padding:0 11px}}
 .top button{font-size:14px;font-weight:500;padding:0 13px;min-height:40px;border:1px solid var(--linea);border-radius:20px;background:var(--papel);display:flex;align-items:center;gap:7px;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:#c9c3b6}.dot.on{background:#3f9a6b}
 main{max-width:1080px;margin:0 auto;padding:22px 16px calc(28px + env(safe-area-inset-bottom))}

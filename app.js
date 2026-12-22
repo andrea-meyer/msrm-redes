@@ -187,7 +187,7 @@ function pintarTextos() {
 }
 const pintarHash = () => { $('hashtags').innerHTML = S.hashtags.map((h, i) => `<button data-hash="${i}" class="${h.on ? 'on' : ''}" aria-pressed="${h.on}">${esc(h.t)}</button>`).join(''); };
 function pintar2() { pintarControles(); pintarTextos(); pintarStage(); }
-function ir(p) { S.paso = p; guardar(); $('p1').hidden = p !== 1; $('p2').hidden = p !== 2; $('b-nueva').hidden = p !== 2; p === 1 ? pintar1() : pintar2(); scrollTo(0, 0); }
+function ir(p) { S.paso = p; guardar(); $('p1').hidden = p !== 1; $('p2').hidden = p !== 2; $('b-nueva').hidden = p !== 2; pintarInst(); p === 1 ? pintar1() : pintar2(); scrollTo(0, 0); }
 
 // ---------- Fotos ----------
 function elegirFoto(id, cambiar = true) {
@@ -256,6 +256,25 @@ async function conectar() {
   catch (x) { e.textContent = x.message; } finally { b.disabled = false; }
 }
 
+// ---------- Instalar ----------
+let aviso = null; // Chrome avisa cuándo se puede instalar con un toque
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function pintarInst() { $('b-instalar').hidden = S.paso !== 1 || instalada() || !(aviso || movil); }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); aviso = e; pintarInst(); });
+addEventListener('appinstalled', () => { aviso = null; $('b-instalar').hidden = true; toast('Lista en tu pantalla de inicio'); });
+async function instalar() {
+  if (!aviso && /Android/.test(navigator.userAgent)) { // Chrome puede tardar un momento en habilitarla
+    $('b-instalar').disabled = true; for (let i = 0; i < 10 && !aviso; i++) await new Promise(r => setTimeout(r, 200)); $('b-instalar').disabled = false;
+  }
+  if (aviso) { const a = aviso; aviso = null; a.prompt(); await a.userChoice; return pintarInst(); }
+  const u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+  const dentro = /Instagram|FBAN|FBAV|WhatsApp|; wv\)/.test(u) || (ios && !/Safari\//.test(u));
+  const p = dentro ? ['Estás viendo la app dentro de otra aplicación, y desde acá no se puede instalar.', `Copiá el link y abrilo en ${ios ? 'Safari' : 'Chrome'}.`, 'Volvé a tocar “Instalar”.']
+    : ios ? ['Tocá el botón Compartir del navegador (el cuadrado con la flecha hacia arriba).', 'Bajá y elegí “Agregar a inicio”.', 'Tocá “Agregar”.']
+    : ['Abrí el menú de Chrome (los tres puntos, arriba a la derecha).', 'Elegí “Agregar a la pantalla principal” o “Instalar app”.', 'Confirmá con “Instalar”.'];
+  $('pasos-inst').innerHTML = p.map(x => `<li>${x}</li>`).join(''); abrir('m-instalar');
+}
+
 // ---------- Eventos ----------
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (e.target.classList.contains('modal')) return cerrar(); if (!b) return; const d = b.dataset;
@@ -276,6 +295,7 @@ document.addEventListener('click', e => {
   guardar(); pintar2();
 });
 const on = (id, f) => $(id).addEventListener('click', f);
+on('b-instalar', instalar); on('b-link', async () => toast(await copiar(location.href) ? 'Link copiado' : 'No pude copiar el link'));
 on('b-crear', crear); on('b-ejemplo', () => { arranque(); ir(2); }); on('b-nueva', () => { S = { ...inicial(), formato: S.formato, conDatos: S.conDatos }; ['pieza', 'publicacion', 'foto', '1'].forEach(x => error('err-' + x)); $('escena').value = $('cambio').value = ''; ir(1); });
 on('sw-datos', () => { S.conDatos = !S.conDatos; guardar(); pintar2(); });
 on('b-subir', () => $('f-subir').click()); on('b-subir-2', () => $('f-subir').click()); on('b-camara', () => $('f-camara').click());
