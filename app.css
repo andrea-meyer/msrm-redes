@@ -82,6 +82,7 @@ input[type=text],input[type=password],textarea,select{padding:8px 12px;line-heig
 .tonos{gap:7px}.tonos button{min-height:38px;padding:3px 11px 3px 4px;font-size:14px;gap:6px}.tonos i{width:26px;height:26px}
 .acc{padding-top:8px;margin-top:12px}
 }
+details{margin-top:16px;border-top:1px solid var(--linea)}summary{cursor:pointer;font-weight:600;font-size:15px;padding:12px 0;color:var(--verde)}
 /* modales */
 .modal{position:fixed;inset:0;background:rgba(30,50,41,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .hoja{background:var(--crema);width:100%;max-width:520px;max-height:90dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}

@@ -56,9 +56,9 @@
         <div class="campo"><label for="escena">Crear una foto con Gemini</label>
           <textarea id="escena" rows="2" autocomplete="off" placeholder="Describí qué se ve"></textarea>
           <div class="chips" id="escenas" style="margin-top:8px"></div>
-          <div class="fila" style="margin-top:12px"><button class="btn fino pri" id="b-foto">Crear foto</button><button class="btn fino" id="b-foto-app">Pedirla en la app de Gemini</button></div></div>
-        <div class="campo" id="caja-retoque"><span class="etq">Retocar la foto elegida</span><div class="chips" id="retoques"></div>
-          <div class="fila" style="margin-top:8px"><input type="text" id="cambio" autocomplete="off" placeholder="O decile qué cambiar" style="flex:1;width:auto;min-width:0"><button class="btn fino" id="b-cambio">Retocar</button></div></div>
+          <div class="fila" style="margin-top:12px"><button class="btn fino pri" id="b-foto">Crear foto</button></div></div>
+        <details id="caja-retoque"><summary>Retocar la foto elegida</summary><div class="chips" id="retoques"></div>
+          <div class="fila" style="margin-top:8px"><input type="text" id="cambio" autocomplete="off" placeholder="O decile qué cambiar" style="flex:1;width:auto;min-width:0"><button class="btn fino" id="b-cambio">Retocar</button></div></details>
         <div class="aviso" id="err-foto" hidden></div>
       </div>
 
@@ -69,8 +69,8 @@
         <textarea id="titulo" rows="2" autocomplete="off" aria-label="Título"></textarea>
         <p class="chico" style="margin:8px 0 6px">Tocá las palabras que querés destacar</p><div class="chips pal" id="palabras"></div>
         <div class="campo"><label for="bajada">Frase de apoyo</label><div class="chips" id="ops-bajada" style="margin-bottom:8px"></div><input type="text" id="bajada" autocomplete="off"></div>
-        <div class="campo"><label for="puntos">Puntos <small>(uno por renglón, para el diseño Puntos)</small></label><textarea id="puntos" rows="4" autocomplete="off"></textarea></div>
-        <div class="campo"><label for="volanta">Texto arriba del título</label><input type="text" id="volanta" autocomplete="off"></div>
+        <div class="campo" id="caja-puntos"><label for="puntos">Puntos <small>(uno por renglón)</small></label><textarea id="puntos" rows="4" autocomplete="off"></textarea></div>
+        <details><summary>Más opciones</summary><label class="etq" for="volanta">Texto chico arriba del título</label><input type="text" id="volanta" autocomplete="off"></details>
       </div>
 
       <div data-panel="publicar" hidden>
@@ -78,10 +78,9 @@
         <div class="aviso" id="err-publicacion" hidden style="margin:0 0 10px"></div>
         <div class="chips" id="ops-copy" style="margin-bottom:8px"></div>
         <textarea id="copy" rows="11" autocomplete="off"></textarea>
-        <div class="campo"><span class="etq">Hashtags <small>(tocá para sacar o poner)</small></span><div class="chips" id="hashtags"></div>
-          <div class="fila" style="margin-top:8px"><input type="text" id="mas-hash" autocomplete="off" placeholder="Sumar otro" style="flex:1;width:auto;min-width:0"><button class="btn fino" id="b-hash">Sumar</button></div></div>
-        <div class="campo"><label for="alt">Texto alternativo <small>(accesibilidad)</small></label><textarea id="alt" rows="2" autocomplete="off"></textarea></div>
-        <p class="aviso ok">Leé todo antes de publicar. Los textos son un borrador y la última palabra es tuya.</p>
+        <details><summary>Cambiar hashtags</summary><p class="chico" style="margin-bottom:8px">Ya van incluidos. Tocá uno para sacarlo o ponerlo.</p><div class="chips" id="hashtags"></div>
+          <div class="fila" style="margin-top:8px"><input type="text" id="mas-hash" autocomplete="off" placeholder="Sumar otro" style="flex:1;width:auto;min-width:0"><button class="btn fino" id="b-hash">Sumar</button></div></details>
+        <p class="aviso ok">Leelo antes de publicar y corregí lo que quieras. Al guardar la imagen, este texto queda copiado para pegar en Instagram.</p>
       </div>
 
       <div class="acc"><button class="btn pri" id="b-guardar">Guardar imagen</button><button class="btn" id="b-copiar">Copiar texto</button></div>

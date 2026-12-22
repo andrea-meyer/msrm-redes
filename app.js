@@ -14,7 +14,7 @@ const TONOS = [['salvia', 'Salvia', '#b5c6bc'], ['crema', 'Crema', '#fbf8f2'], [
 // ---------- Estado ----------
 const inicial = () => ({ paso: 1, tab: 'diseno', area: AREAS[0].id, tema: AREAS[0].temas[0].id, historia: '', formato: 'feed',
   diseno: 'floral', tono: 'salvia', foto: '', encuadre: { x: 50, y: 50 }, conDatos: true,
-  volanta: '', titulo: '', titulos: [], bajada: '', bajadas: [], puntos: [], copy: '', copys: [], hashtags: [], alt: '' });
+  volanta: '', titulo: '', titulos: [], bajada: '', bajadas: [], puntos: [], copy: '', copys: [], hashtags: [] });
 let S = inicial(), datos = { ...M.datos }, propia = null, pedidoApp = null;
 const guardar = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} };
 const area = () => AREAS.find(a => a.id === S.area) || AREAS[0];
@@ -53,11 +53,10 @@ const DEV = {
   bajadas: '- bajadas: 3 frases de apoyo de máximo 9 palabras. Sin emojis.',
   puntos: '- puntos: 3 ideas concretas del tema, de máximo 7 palabras cada una. Sin numerar.',
   copys: '- copys: 3 versiones del texto de la publicación (una cercana, una informativa, una breve), de 250 a 600 caracteres. Primera línea con gancho. Párrafos cortos separados por una línea en blanco. Cierre con invitación a consultar o participar. Sin hashtags.',
-  hashtags: `- hashtags: de 6 a 9 en español. Podés elegir de: ${M.hashtagsSugeridos.join(' ')}. No repitas ${M.hashtagsFijos.join(' ')}.`,
-  alt: '- alt: texto alternativo de la imagen, máximo 120 caracteres.'
+  hashtags: `- hashtags: de 6 a 9 en español. Podés elegir de: ${M.hashtagsSugeridos.join(' ')}. No repitas ${M.hashtagsFijos.join(' ')}.`
 };
-const PARTES = { pieza: ['titulos', 'bajadas', 'puntos'], publicacion: ['copys', 'hashtags', 'alt'] };
-const lst = { type: 'ARRAY', items: { type: 'STRING' } }, ESQ = { titulos: lst, bajadas: lst, puntos: lst, copys: lst, hashtags: lst, alt: { type: 'STRING' } };
+const PARTES = { pieza: ['titulos', 'bajadas', 'puntos'], publicacion: ['copys', 'hashtags'] };
+const lst = { type: 'ARRAY', items: { type: 'STRING' } }, ESQ = { titulos: lst, bajadas: lst, puntos: lst, copys: lst, hashtags: lst };
 function pedidoTextos(claves) {
   const t = tema(), escrito = S.paso === 2 && S.titulo;
   return [`Necesito textos para ${S.formato === 'feed' ? 'un post' : 'una historia'} de Instagram.`, `Área: ${area().label}.`, t ? `Tema: ${t.label}.` : '',
@@ -71,7 +70,6 @@ function aplicar(r) {
   if ('bajadas' in r) { S.bajadas = lista(r.bajadas); S.bajada = S.bajadas[0] || ''; }
   if ('puntos' in r) S.puntos = lista(r.puntos).slice(0, 4);
   if ('copys' in r) { const l = lista(r.copys); if (l.length) { S.copys = l; S.copy = l[0]; } }
-  if ('alt' in r) S.alt = String(r.alt || '').trim();
   if ('hashtags' in r) ponerHashtags(hashtagsDe(r.hashtags));
   guardar();
 }
@@ -95,7 +93,7 @@ function pintarGen() {
 function arranque() { // diseño, color y textos de ejemplo del tema elegido
   const a = area(), t = tema();
   Object.assign(S, { diseno: t?.diseno || a.diseno, tono: a.tono, volanta: a.id === 'frase' || a.id === 'fechas' ? '' : a.label, titulos: [], bajadas: [], copys: [], tab: 'diseno',
-    titulo: t?.titulo || '', bajada: t?.bajada || '', puntos: [...(t?.puntos || [])], copy: t?.copy || '', alt: t ? `Placa de la ${M.corto}: ${t.titulo.replace(/\*/g, '')}` : '' });
+    titulo: t?.titulo || '', bajada: t?.bajada || '', puntos: [...(t?.puntos || [])], copy: t?.copy || '' });
   ponerHashtags(M.hashtagsSugeridos.slice(0, 5));
   if (t?.foto) elegirFoto(t.foto, false); else if (S.foto !== 'propia') elegirFoto(S.diseno === 'tarjeta' ? 'dra-escritorio' : 'consultorio-ventana', false);
 }
@@ -167,19 +165,27 @@ function pintarControles() {
   $('fotos').innerHTML = [...(propia ? [{ id: 'propia', label: 'Tu foto' }] : []), ...FOTOS].map(f => `<button data-foto="${f.id}" class="${f.id === S.foto ? 'on' : ''}" aria-label="${esc(f.label)}"><img alt="" src="${f.id === 'propia' ? esc(propia) : `assets/fotos/mini-${f.id}.webp`}"></button>`).join('');
   chips('escenas', area().escenas.map((e, i) => [String(i), e.split(/ con | y |,/)[0]]), '', 'escena');
   chips('retoques', EF.retoques.map(r => [r.id, r.label]), '', 'retoque');
-  $('caja-retoque').hidden = !S.foto;
+  $('caja-retoque').hidden = !S.foto; $('caja-puntos').hidden = S.diseno !== 'puntos';
   $('sw-datos').setAttribute('aria-checked', S.conDatos); $('sw-datos').hidden = S.diseno === 'arco' || S.diseno === 'frase';
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab)); $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== S.tab);
   pintarSeg();
 }
-function pintarPalabras() {
-  let on = false; $('palabras').innerHTML = S.titulo.split(/\s+/).filter(Boolean).map(w => { const abre = w.startsWith('**'), cierra = w.length > 2 && w.endsWith('**'); if (abre) on = true; const e = on; if (cierra) on = false; const p = w.replace(/\*\*/g, ''); return p ? `<button class="${e ? 'on' : ''}">${esc(p)}</button>` : ''; }).join('');
+// El título se guarda con **destacado**, pero la doctora nunca ve los asteriscos
+function palabras() {
+  let on = false; return S.titulo.split(/\s+/).filter(Boolean).map(w => { if (w.startsWith('**')) on = true; const p = { t: w.replace(/\*\*/g, ''), on }; if (w.length > 2 && w.endsWith('**')) on = false; return p; }).filter(p => p.t);
 }
-function palabrasATitulo() {
-  const b = [...$('palabras').children]; S.titulo = b.map((x, i) => { const e = x.classList.contains('on'); return (e && !b[i - 1]?.classList.contains('on') ? '**' : '') + x.textContent + (e && !b[i + 1]?.classList.contains('on') ? '**' : ''); }).join(' ');
+const armarTitulo = l => { S.titulo = l.map((p, i) => (p.on && !l[i - 1]?.on ? '**' : '') + p.t + (p.on && !l[i + 1]?.on ? '**' : '')).join(' '); };
+function escribirTitulo(texto) { // conserva lo destacado en las palabras que no cambiaron
+  const v = palabras(), n = texto.replace(/\*/g, '').split(/\s+/).filter(Boolean); let a = 0, z = 0;
+  while (a < v.length && a < n.length && v[a].t === n[a]) a++;
+  while (z < v.length - a && z < n.length - a && v[v.length - 1 - z].t === n[n.length - 1 - z]) z++;
+  const igual = v.length === n.length;
+  armarTitulo(n.map((t, i) => ({ t, on: i < a ? v[i].on : i >= n.length - z ? v[v.length - n.length + i].on : igual && v[i].on })));
 }
+const pintarPalabras = () => { $('palabras').innerHTML = palabras().map(p => `<button class="${p.on ? 'on' : ''}">${esc(p.t)}</button>`).join(''); };
+const palabrasATitulo = () => armarTitulo([...$('palabras').children].map(b => ({ t: b.textContent, on: b.classList.contains('on') })));
 function pintarTextos() {
-  $('titulo').value = S.titulo; $('bajada').value = S.bajada; $('puntos').value = S.puntos.join('\n'); $('volanta').value = S.volanta; $('copy').value = S.copy; $('alt').value = S.alt;
+  $('titulo').value = S.titulo.replace(/\*\*/g, ''); $('bajada').value = S.bajada; $('puntos').value = S.puntos.join('\n'); $('volanta').value = S.volanta; $('copy').value = S.copy;
   chips('ops-titulo', S.titulos.map((t, i) => [String(i), t.replace(/\*/g, '')]), String(S.titulos.indexOf(S.titulo)), 'opt');
   chips('ops-bajada', S.bajadas.map((t, i) => [String(i), t]), String(S.bajadas.indexOf(S.bajada)), 'opb');
   chips('ops-copy', S.copys.map((_, i) => [String(i), 'Versión ' + (i + 1)]), String(S.copys.indexOf(S.copy)), 'opc');
@@ -202,9 +208,9 @@ async function recibir(file) {
 const ratio = () => S.formato === 'historia' ? '9:16' : '3:4';
 const pedidoFoto = () => `Creá una fotografía vertical ${ratio()}.\nEscena: ${$('escena').value.trim()}.\n\nStyle: ${EF.base}\n${EF.evitar}`;
 const pedidoRetoque = c => `Generá una imagen editando esta foto. ${c}\n${EF.regla} Fotorrealista, sin texto agregado.`;
-async function foto(pedido, conBase, app) {
+async function foto(pedido, conBase) {
   error('err-foto');
-  if (app || !GEM.clave() || GEM.sinFotos()) { pedidoApp = { pedido, conBase }; abrir('m-foto'); return; }
+  if (!GEM.clave() || GEM.sinFotos()) { pedidoApp = { pedido, conBase }; abrir('m-foto'); return; }
   if (ocupado.foto) return; ocupado.foto = true; const de = S, bs = [$('b-foto'), $('b-cambio')]; bs.forEach(b => { b.disabled = true; b.classList.add('girando'); }); $('pista').textContent = 'Gemini está trabajando en la foto. Puede tardar 30 segundos.';
   try { const r = await reducir(await GEM.imagen(pedido, conBase && await reducir(fotoSrc(), 1400), ratio())); if (de === S) { propia = r; await idbSet('foto', r); elegirFoto('propia'); } }
   catch (e) { if (de === S) error('err-foto', e.message || 'No se pudo crear la foto.'); }
@@ -234,7 +240,7 @@ async function guardarImagen() {
   const b = $('b-guardar'); if (b.disabled) return; b.disabled = true; b.classList.add('girando');
   try {
     const copiado = await copiar(textoFinal()), blob = await jpg(), n = `DraRomeroMeyer-${S.formato}-${new Date().toLocaleDateString('sv')}-${Date.now() % 10000}.jpg`, f = new File([blob], n, { type: 'image/jpeg' });
-    const ok = copiado ? 'Listo. El texto ya está copiado.' : 'Listo. Copiá el texto con el otro botón.';
+    const ok = copiado ? 'Listo. El texto ya está copiado: pegalo en Instagram.' : 'Listo. Copiá el texto con el otro botón.';
     if (movil && navigator.canShare?.({ files: [f] })) {
       try { await navigator.share({ files: [f] }); toast(ok); }
       catch (e) { if (e.name !== 'AbortError') { bajar(blob, n); toast(ok); } }
@@ -300,18 +306,18 @@ on('b-crear', crear); on('b-ejemplo', () => { arranque(); ir(2); }); on('b-nueva
 on('sw-datos', () => { S.conDatos = !S.conDatos; guardar(); pintar2(); });
 on('b-subir', () => $('f-subir').click()); on('b-subir-2', () => $('f-subir').click()); on('b-camara', () => $('f-camara').click());
 ['f-subir', 'f-camara'].forEach(i => $(i).addEventListener('change', e => { recibir(e.target.files[0]); e.target.value = ''; }));
-const conEscena = app => { if (!$('escena').value.trim()) { error('err-foto', 'Describí la foto o elegí una idea.'); return; } foto(pedidoFoto(), false, app); };
-on('b-foto', () => conEscena(false)); on('b-foto-app', () => conEscena(true)); on('b-enviar', enviarApp);
+const conEscena = () => { if (!$('escena').value.trim()) { error('err-foto', 'Describí la foto o elegí una idea.'); return; } foto(pedidoFoto(), false); };
+on('b-foto', conEscena); on('b-enviar', enviarApp);
 on('b-cambio', () => { const c = $('cambio').value.trim(); c ? foto(pedidoRetoque(c + '.'), true) : $('cambio').focus(); });
 on('b-clave', conectar); on('b-desconectar', () => { GEM.desconectar(); $('clave').value = ''; pintarIA(); cerrar(); toast('Desconectada'); });
-on('b-pedido', async () => { const ok = await copiar(sistema() + '\n\n' + pedidoTextos(Object.keys(DEV)) + '\n\nRespondé SOLO con un JSON válido con esas claves (titulos, bajadas, puntos, copys y hashtags son listas; alt es un texto).'); if (ok) window.open('https://gemini.google.com/app', '_blank', 'noopener'); else toast('No pude copiar el pedido.'); });
+on('b-pedido', async () => { const ok = await copiar(sistema() + '\n\n' + pedidoTextos(Object.keys(DEV)) + '\n\nRespondé SOLO con un JSON válido con esas claves (titulos, bajadas, puntos, copys y hashtags son listas).'); if (ok) window.open('https://gemini.google.com/app', '_blank', 'noopener'); else toast('No pude copiar el pedido.'); });
 on('b-respuesta', () => { try { const r = GEM.parsear($('respuesta').value); if (!lista(r.titulos).length && !lista(r.copys).length) throw Error('La respuesta no trae títulos ni textos. Pedila de nuevo.'); aplicar(r); $('respuesta').value = ''; error('err-resp'); cerrar(); ir(2); } catch (e) { error('err-resp', e.message); } });
 on('b-guardar', guardarImagen); on('b-copiar', async () => toast(await copiar(textoFinal()) ? 'Texto copiado' : 'No pude copiar el texto'));
 const sumarHash = () => { const v = new Set(S.hashtags.map(h => h.t.toLowerCase())); hashtagsDe($('mas-hash').value).forEach(t => { if (!v.has(t.toLowerCase())) S.hashtags.push({ t, on: true }); }); $('mas-hash').value = ''; guardar(); pintarHash(); };
 on('b-hash', sumarHash); $('mas-hash').addEventListener('keydown', e => { if (e.key === 'Enter') sumarHash(); });
 $('historia').addEventListener('input', e => { S.historia = e.target.value; guardar(); });
-['titulo', 'bajada', 'volanta', 'puntos', 'copy', 'alt'].forEach(k => $(k).addEventListener('input', e => {
-  S[k] = k === 'puntos' ? e.target.value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 5) : e.target.value; guardar(); if (k === 'titulo') pintarPalabras(); if (k !== 'copy' && k !== 'alt') pintarStage(); }));
+['titulo', 'bajada', 'volanta', 'puntos', 'copy'].forEach(k => $(k).addEventListener('input', e => {
+  if (k === 'titulo') escribirTitulo(e.target.value); else S[k] = k === 'puntos' ? e.target.value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 5) : e.target.value; guardar(); if (k === 'titulo') pintarPalabras(); if (k !== 'copy') pintarStage(); }));
 $$('[data-dato]').forEach(i => i.addEventListener('input', () => { datos[i.dataset.dato] = i.value.trim(); localStorage.setItem(LSD, JSON.stringify(datos)); if (S.paso === 2) pintarStage(); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); }); addEventListener('resize', escalar);
 { let i = null; const f = $('frame');
