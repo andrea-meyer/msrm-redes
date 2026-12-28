@@ -19,6 +19,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Gemini y CDN: no se tocan
+  if (url.pathname.includes('/dra-romero-meyer')) return; // la página de links es aparte: sin la barra final, GitHub redirige y acá daría error
 
   e.respondWith(
     fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
