@@ -20,7 +20,7 @@ window.MSRM_MARCA = {
   datos: {
     direccion: 'Espora 43, Ramos Mejía',
     horario: 'Lunes de 13:30 a 16:30 h',
-    matricula: ''
+    matricula: 'MP 331522'
   },
 
   voz: [
