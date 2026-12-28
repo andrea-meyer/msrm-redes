@@ -14,7 +14,7 @@
 window.MSRM_MARCA = {
   nombre: 'Dra. María Silvia Romero Meyer',
   corto: 'Dra. Romero Meyer',
-  especialidad: 'Ginecología, sexología clínica y terapia cognitiva conductual',
+  especialidad: 'Ginecología, obstetricia y sexología clínica',
 
   // Datos que aparecen en las piezas. Se pueden cambiar en cada celular desde "Mis datos".
   datos: {
@@ -44,8 +44,11 @@ window.MSRM_MARCA = {
 
   hechos: [
     'Médica egresada de la Universidad de Buenos Aires, con más de 20 años de trayectoria.',
-    'Se dedica a ginecología, sexología clínica y terapia cognitiva conductual.',
+    'Se dedica a ginecología, obstetricia y sexología clínica.',
+    'Hizo la residencia completa en tocoginecología, con formación en embarazo de alto riesgo.',
+    'Tiene capacitación en terapia cognitiva. Es un complemento: mencionarla solo si ayuda al tema (ansiedad, autoexigencia, miedos, hábitos).',
     'Atiende en Consultorios de la Pérgola, Espora 43, Ramos Mejía, Buenos Aires.',
+    'La Pérgola es solo consultorio, no una clínica: ahí no se hacen partos, internaciones ni guardia. En temas de obstetricia, informar e invitar a consultar, sin ofrecer partos ni decir dónde atiende partos.',
     'Atención empática, inclusiva y basada en la evidencia científica.'
   ],
 
@@ -53,7 +56,7 @@ window.MSRM_MARCA = {
   hashtagsSugeridos: [
     '#SaludDeLaMujer', '#SaludSexual', '#Ginecóloga', '#Sexóloga', '#EducaciónSexual',
     '#TerapiaCognitivaConductual', '#Bienestar', '#Prevención', '#Menopausia', '#Anticoncepción',
-    '#SaludMental', '#RamosMejía', '#ZonaOeste', '#BuenosAires'
+    '#SaludMental', '#Obstetricia', '#Embarazo', '#Posparto', '#RamosMejía', '#ZonaOeste', '#BuenosAires'
   ],
 
   cierres: [
@@ -73,7 +76,7 @@ window.MSRM_MARCA = {
 window.MSRM_AREAS = [
   { id: 'gineco', label: 'Ginecología', diseno: 'floral', tono: 'salvia',
     escenas: ['Flores rosadas y hojas verdes sobre una mesa clara con luz de ventana', 'Mujer adulta sonriendo junto a una ventana, luz suave', 'Agenda abierta, taza de té y una flor sobre lino'],
-    mas: ['Climaterio', 'Endometriosis', 'Ovario poliquístico', 'Infecciones vaginales', 'Infecciones de transmisión sexual', 'Salud mamaria', 'Miomas', 'Sangrado irregular', 'DIU e implante', 'Vacuna contra el HPV', 'Suelo pélvico', 'Incontinencia urinaria', 'Planificar un embarazo', 'Salud ósea', 'Adolescencia'],
+    mas: ['Climaterio', 'Ansiedad en el climaterio', 'Dormir mejor en el climaterio', 'Endometriosis', 'Ovario poliquístico', 'Infecciones vaginales', 'Infecciones de transmisión sexual', 'Salud mamaria', 'Miomas', 'Sangrado irregular', 'DIU e implante', 'Vacuna contra el HPV', 'Suelo pélvico', 'Incontinencia urinaria', 'Salud ósea', 'Adolescencia'],
     temas: [
       { id: 'control', label: 'Control anual', titulo: 'Tu control anual **también es cuidarte**', bajada: 'Una vez al año, aunque te sientas bien.',
         puntos: ['Revisar tu salud ginecológica', 'Ver qué estudios te corresponden', 'Hacer todas tus preguntas'],
@@ -91,9 +94,26 @@ window.MSRM_AREAS = [
         puntos: ['Te impide hacer tu rutina', 'No cede o es cada vez más fuerte', 'También aparece fuera del período'],
         copy: 'Nos enseñaron que menstruar duele y hay que aguantar. Pero un dolor que te impide trabajar, estudiar o descansar merece una consulta.\n\nPuede tener distintas causas y es importante buscarlas.\n\nNo lo naturalices. Hablarlo es el primer paso 💗' }
     ] },
+  { id: 'obstetricia', label: 'Obstetricia', diseno: 'puntos', tono: 'crema',
+    escenas: ['Mujer adulta embarazada con vestido de lino junto a una ventana, manos sobre la panza', 'Escarpines tejidos y flores rosadas sobre lino claro', 'Cuaderno abierto, vaso de agua y una rama verde sobre una mesa clara'],
+    mas: ['Primer trimestre', 'Segundo trimestre', 'Tercer trimestre', 'Ecografías del embarazo', 'Alimentación en el embarazo', 'Actividad física en el embarazo', 'Vacunas en el embarazo', 'Náuseas y malestares', 'Presión alta en el embarazo', 'Diabetes gestacional', 'Embarazo después de los 35', 'Pérdida de un embarazo', 'Prepararse para el parto', 'Parto y cesárea', 'Parto respetado', 'Lactancia', 'Ansiedad en el embarazo', 'Miedo al parto', 'Emociones en el posparto', 'Anticoncepción después del parto', 'Sexualidad en el embarazo'],
+    temas: [
+      { id: 'buscar-embarazo', label: 'Buscar un embarazo', titulo: '¿Pensando en **un embarazo**?', bajada: 'La primera consulta puede ser antes.',
+        puntos: ['Revisar tu salud y tus antecedentes', 'Ver estudios y vacunas', 'Consultar por el ácido fólico'],
+        copy: 'Si estás pensando en un embarazo, podés consultar antes de empezar a buscarlo 🌿\n\nEs un buen momento para revisar tu salud y tus antecedentes, ver qué estudios y vacunas te corresponden, contar qué medicación tomás y preguntar por el ácido fólico.\n\nCada historia es distinta. Consultá y lo vemos juntas 💬' },
+      { id: 'control-embarazo', label: 'Control del embarazo', titulo: 'Controles que **acompañan** tu embarazo', bajada: 'Mejor si empiezan temprano.',
+        puntos: ['Seguir tu salud y la del bebé', 'Hacer los estudios de cada etapa', 'Hablar de dudas y emociones'],
+        copy: 'Los controles del embarazo permiten seguir tu salud y la del bebé, y detectar a tiempo lo que necesite atención.\n\nLo ideal es empezar apenas sabés que estás embarazada. Cada cuánto y con qué estudios depende de la etapa y de tu historia.\n\nTambién son un espacio para preguntar todo. Anotá tus dudas y traelas 🌸' },
+      { id: 'alarma-embarazo', label: 'Signos de alarma', titulo: 'En el embarazo, **no esperes** si notás esto', bajada: 'Ante estos signos, andá a la guardia.',
+        puntos: ['Sangrado o pérdida de líquido', 'Dolor de cabeza fuerte o visión borrosa', 'Fiebre o dolor intenso', 'El bebé se mueve menos'],
+        copy: 'Hay signos que en el embarazo necesitan atención en el momento:\n\n• Sangrado o pérdida de líquido\n• Dolor de cabeza fuerte, visión borrosa o hinchazón repentina\n• Fiebre o dolor intenso en la panza\n• Contracciones regulares antes de término\n• Sentir que el bebé se mueve menos\n\nSi aparece alguno, no esperes una respuesta por mensaje: andá a la guardia. Ante la duda, siempre es mejor consultar.\n\nGuardá esta publicación y compartila con quien la necesite 🌸' },
+      { id: 'posparto', label: 'Posparto', titulo: 'En el posparto, **vos también** importás', bajada: 'Tu cuerpo y tus emociones necesitan cuidado.',
+        puntos: ['No saltees tu control', 'Pedí y aceptá ayuda', 'Contá cómo te sentís'],
+        copy: 'Después del parto, las miradas suelen ir al bebé. Pero vos también necesitás cuidado 💗\n\nEl control posparto sirve para ver cómo se recupera tu cuerpo, hablar de lactancia y anticoncepción, y contar cómo te sentís.\n\nEstar sensible los primeros días es frecuente. Si la tristeza o la angustia siguen, son muy intensas o te asustan, pedí ayuda enseguida. No tenés que atravesarlo sola.' }
+    ] },
   { id: 'sexo', label: 'Sexología', diseno: 'arco', tono: 'rosa',
     escenas: ['Pareja adulta tomada de la mano, plano cercano de las manos, luz cálida', 'Sábanas de lino claro con una rama de flores rosadas', 'Dos tazas de café y flores en una mesa, luz de mañana'],
-    mas: ['Sexualidad en el climaterio', 'Orgasmo', 'Sequedad y lubricación', 'Vaginismo', 'Sexualidad después del parto', 'Autoconocimiento', 'Consentimiento', 'Mitos sobre sexualidad', 'Sexualidad en la adultez mayor', 'Diversidad', 'Rutina en la pareja'],
+    mas: ['Sexualidad en el climaterio', 'Orgasmo', 'Sequedad y lubricación', 'Vaginismo', 'Sexualidad después del parto', 'Autoconocimiento', 'Cuerpo y autoestima', 'Autoexigencia y disfrute', 'Consentimiento', 'Mitos sobre sexualidad', 'Sexualidad en la adultez mayor', 'Diversidad', 'Rutina en la pareja'],
     temas: [
       { id: 'deseo', label: 'Deseo', titulo: 'El deseo **cambia**, y está bien', bajada: 'Entenderlo es empezar a cuidarlo.',
         puntos: ['Estrés y cansancio', 'Cambios hormonales', 'El vínculo y la comunicación'],
@@ -104,23 +124,12 @@ window.MSRM_AREAS = [
       { id: 'pareja', label: 'Hablar en pareja', titulo: 'Hablar de sexo **también es intimidad**', bajada: 'Tres ideas para empezar la charla.',
         puntos: ['Elegí un momento tranquilo', 'Hablá de lo que sentís, sin acusar', 'Escuchá con curiosidad'],
         copy: 'Muchas parejas hablan de todo, menos de su sexualidad.\n\nPara empezar: elegí un momento tranquilo, contá lo que sentís sin acusar y escuchá con curiosidad. No hace falta resolver todo en una charla.\n\nSi cuesta, un espacio profesional puede ayudar 💗' },
+      { id: 'ansiedad-sexual', label: 'Ansiedad e intimidad', titulo: 'Cuando la cabeza **no se apaga**', bajada: 'La ansiedad también llega a la intimidad.',
+        puntos: ['Ponerle nombre a lo que pasa', 'Volver la atención al cuerpo', 'Bajar la exigencia'],
+        copy: '¿Te pasa de estar en un momento íntimo y no poder dejar de pensar?\n\nLa ansiedad y la autoexigencia pueden interferir con el disfrute. Ponerle nombre a lo que pasa, volver la atención al cuerpo y bajar la exigencia son buenos primeros pasos.\n\nY si se repite, se puede trabajar en la consulta, con herramientas de la terapia cognitiva 🌿' },
       { id: 'primera-sexo', label: '¿Qué es la sexología?', titulo: '¿Qué pasa en una consulta de **sexología**?', bajada: 'Se conversa, se escucha y se orienta.',
         puntos: ['Es una charla confidencial', 'Se trabaja a tu ritmo', 'Podés venir sin pareja o en pareja'],
         copy: 'Consultar en sexología genera dudas, y es lógico 🌿\n\nEs una charla confidencial, a tu ritmo y sin juicios. Hablamos de lo que te preocupa, revisamos si hay causas físicas y pensamos juntas cómo seguir. Podés venir sin pareja o en pareja.\n\n¿Te quedó alguna pregunta? Te leo en los mensajes.' }
-    ] },
-  { id: 'tcc', label: 'Terapia cognitiva', diseno: 'puntos', tono: 'crema',
-    escenas: ['Cuaderno abierto y lapicera junto a una planta, luz de mañana', 'Mujer adulta respirando con calma frente a una ventana', 'Sillón claro, manta y una planta en un rincón tranquilo'],
-    mas: ['Estrés', 'Insomnio', 'Pensamientos automáticos', 'Autoexigencia', 'Culpa', 'Poner límites', 'Duelo', 'Cambiar hábitos', 'Comunicación asertiva', 'Ansiedad en el climaterio'],
-    temas: [
-      { id: 'que-es-tcc', label: '¿Qué es?', titulo: 'Pensar, sentir, **actuar**', bajada: 'Así trabaja la terapia cognitiva conductual.',
-        puntos: ['Reconocer lo que pensás', 'Entender cómo te hace sentir', 'Probar nuevas formas de actuar'],
-        copy: 'Lo que pensamos influye en cómo nos sentimos y en lo que hacemos. Sobre eso trabaja la terapia cognitiva conductual.\n\nEs un enfoque práctico, con objetivos claros y herramientas para usar en tu vida cotidiana.\n\n¿Querés saber si es para vos? Escribime 💬' },
-      { id: 'ansiedad-sexual', label: 'Ansiedad e intimidad', titulo: 'Cuando la cabeza **no se apaga**', bajada: 'La ansiedad también llega a la intimidad.',
-        puntos: ['Ponerle nombre a lo que pasa', 'Volver la atención al cuerpo', 'Bajar la exigencia'],
-        copy: '¿Te pasa de estar en un momento íntimo y no poder dejar de pensar?\n\nLa ansiedad y la autoexigencia pueden interferir con el disfrute. Ponerle nombre a lo que pasa, volver la atención al cuerpo y bajar la exigencia son buenos primeros pasos.\n\nY si se repite, se puede trabajar en terapia 🌿' },
-      { id: 'autoestima', label: 'Cuerpo y autoestima', titulo: 'Tratate como **a alguien que querés**', bajada: 'La forma en que te hablás importa.',
-        puntos: ['Registrá cómo te hablás', 'Preguntate si se lo dirías a una amiga', 'Buscá una frase más justa'],
-        copy: 'A veces nos hablamos de una manera en la que nunca le hablaríamos a una amiga.\n\nRegistrar esas frases y buscar otras más justas es un ejercicio simple, y también una forma de cuidarte.\n\n¿Qué te dirías hoy? 💗' }
     ] },
   { id: 'consultorio', label: 'Consultorio', diseno: 'tarjeta', tono: 'salvia',
     escenas: ['Consultorio luminoso y blanco con una planta y flores rosadas', 'Escritorio ordenado con flores, luz natural'],
@@ -128,8 +137,8 @@ window.MSRM_AREAS = [
     temas: [
       { id: 'turnos', label: 'Turnos y horarios', titulo: 'Ginecología **y sexología**', bajada: 'Reservá tu turno por mensaje.', puntos: ['Control ginecológico', 'Sexología clínica', 'Terapia cognitiva conductual'],
         copy: 'Te espero en el consultorio 🌸\n\n📍 Espora 43, Ramos Mejía\n📅 Lunes de 13:30 a 16:30 h\n\nGinecología, sexología clínica y terapia cognitiva conductual, en un espacio de escucha y sin juicios.\n\nPedí tu turno por mensaje directo.' },
-      { id: 'quien-soy', label: 'Quién soy', titulo: 'Hola, soy **María Silvia**', bajada: 'Ginecóloga y sexóloga clínica.', foto: 'dra-escritorio', diseno: 'arco', puntos: ['Médica de la UBA', 'Más de 20 años de trayectoria', 'Una mirada integral y sin juicios'],
-        copy: 'Hola, soy María Silvia Romero Meyer 🌿\n\nSoy médica egresada de la UBA y hace más de 20 años que acompaño la salud de las mujeres. Me formé en ginecología, sexología clínica y terapia cognitiva conductual porque creo en una mirada integral: cuerpo, emociones y vínculos.\n\nEn esta cuenta vas a encontrar información clara y sin tabúes. ¿De qué tema te gustaría que hable?' },
+      { id: 'quien-soy', label: 'Quién soy', titulo: 'Hola, soy **María Silvia**', bajada: 'Ginecóloga, obstetra y sexóloga clínica.', foto: 'dra-escritorio', diseno: 'arco', puntos: ['Médica de la UBA', 'Más de 20 años de trayectoria', 'Una mirada integral y sin juicios'],
+        copy: 'Hola, soy María Silvia Romero Meyer 🌿\n\nSoy médica egresada de la UBA y hace más de 20 años que acompaño la salud de las mujeres. Me formé en ginecología, obstetricia y sexología clínica, y sumé la terapia cognitiva porque creo en una mirada integral: cuerpo, emociones y vínculos.\n\nEn esta cuenta vas a encontrar información clara y sin tabúes. ¿De qué tema te gustaría que hable?' },
       { id: 'primera-consulta', label: 'Primera consulta', titulo: 'Tu primera consulta, **sin nervios**', bajada: 'Todo se conversa antes.', diseno: 'puntos', puntos: ['Traé tus estudios anteriores', 'Anotá tus dudas', 'Contame qué necesitás, a tu ritmo'],
         copy: '¿Es tu primera consulta? Es normal tener un poco de nervios 🌸\n\nTraé tus estudios anteriores si tenés, anotá tus dudas y contame lo que necesites, a tu ritmo. Todo se conversa antes y nada se hace sin tu acuerdo.\n\nTe espero.' }
     ] },

@@ -279,7 +279,7 @@ async function instalar() {
   const u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
   const dentro = /Instagram|FBAN|FBAV|WhatsApp|; wv\)/.test(u) || (ios && !/Safari\//.test(u));
   const p = dentro ? ['Estás viendo la app dentro de otra aplicación, y desde acá no se puede instalar.', `Copiá el link y abrilo en ${ios ? 'Safari' : 'Chrome'}.`, 'Volvé a tocar “Instalar”.']
-    : ios ? ['Tocá el botón Compartir del navegador (el cuadrado con la flecha hacia arriba).', 'Bajá y elegí “Agregar a inicio”.', 'Tocá “Agregar”.']
+    : ios ? ['Tocá <b>Compartir</b> (el cuadrado con la flecha hacia arriba). Si no lo ves, tocá los <b>tres puntos</b> y ahí “Compartir”.', 'Bajá y elegí “Agregar a inicio”.', 'Dejá activado “Abrir como app web” y tocá “Agregar”.', '¿No aparece Compartir? En el iPhone entrá a Ajustes → Apps → Safari, en “Pestañas” elegí la opción de abajo y volvé a esta página.']
     : ['Abrí el menú de Chrome (los tres puntos, arriba a la derecha).', 'Elegí “Agregar a la pantalla principal” o “Instalar app”.', 'Confirmá con “Instalar”.'];
   $('pasos-inst').innerHTML = p.map(x => `<li>${x}</li>`).join(''); abrir('m-instalar');
 }
@@ -336,6 +336,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); })
 // ---------- Arranque ----------
 (async () => {
   try { S = { ...inicial(), ...JSON.parse(localStorage.getItem(LS) || '{}') }; datos = { ...datos, ...JSON.parse(localStorage.getItem(LSD) || '{}') }; } catch {}
+  if (!AREAS.some(a => a.id === S.area)) { S.area = AREAS[0].id; if (S.paso === 1 && !S.temaLibre) S.tema = AREAS[0].temas[0].id; } // borrador de un área que ya no está
   propia = await idbGet('foto') || null; if (S.foto === 'propia' && !propia) S.foto = 'consultorio-ventana';
   pintarIA(); ir(S.paso); document.fonts.ready.then(() => S.paso === 2 && pintarStage());
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
