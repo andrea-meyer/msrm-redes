@@ -126,7 +126,7 @@ function pintarStage() {
   const flor = (f, c = '') => `<img class="flor ${c}" src="${F}${f}.webp" alt="">`;
   const ph = src ? `<div class="ph"><img id="st-foto" draggable="false" src="${esc(src)}" alt="" style="object-position:${S.encuadre.x}% ${S.encuadre.y}%"></div>` : '<div class="ph vacia">Elegí una foto</div>';
   const dir = S.conDatos && d !== 'arco' && d !== 'frase' ? datos.direccion : '';
-  const ella = S.tema === 'quien-soy', mat = ella ? datos.matricula : ''; // la matrícula va solo en "Quién soy", dentro del logo
+  const ella = S.tema === 'quien-soy', mat = ella ? datos.matricula || M.datos.matricula : ''; // la matrícula va solo en "Quién soy", dentro del logo
   const pie = `<div class="pie"><div class="logo${mat ? ' mat' : ''}"><img src="assets/logo/${d === 'frase' && !mat ? 'sello' : 'firma'}-${color}.svg" alt="">${mat ? `<span>${esc(mat)}</span>` : ''}</div>${dir ? `<div class="dir">${esc(dir)}</div>` : ''}</div>`;
   const tx = (extra = '') => `<div class="txt" id="st-txt">${S.volanta && !['arco', 'frase', 'tarjeta'].includes(d) ? `<div class="vol">${esc(S.volanta)}</div>` : ''}<h2 class="tit">${titHTML(S.titulo || 'Tu título')}</h2>${S.bajada ? `<div class="baj">${esc(S.bajada)}</div>` : ''}${extra}</div>`;
   st.innerHTML = {
