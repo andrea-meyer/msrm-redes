@@ -126,8 +126,8 @@ function pintarStage() {
   const flor = (f, c = '') => `<img class="flor ${c}" src="${F}${f}.webp" alt="">`;
   const ph = src ? `<div class="ph"><img id="st-foto" draggable="false" src="${esc(src)}" alt="" style="object-position:${S.encuadre.x}% ${S.encuadre.y}%"></div>` : '<div class="ph vacia">Elegí una foto</div>';
   const dir = S.conDatos && d !== 'arco' && d !== 'frase' ? datos.direccion : '';
-  const mat = S.tema === 'quien-soy' && d !== 'frase' ? datos.matricula : ''; // la matrícula va solo en "Quién soy", dentro del logo
-  const pie = `<div class="pie"><div class="logo${mat ? ' mat' : ''}"><img src="assets/logo/${d === 'frase' ? 'sello' : 'firma'}-${color}.svg" alt="">${mat ? `<span>${esc(mat)}</span>` : ''}</div>${dir ? `<div class="dir">${esc(dir)}</div>` : ''}</div>`;
+  const ella = S.tema === 'quien-soy', mat = ella ? datos.matricula : ''; // la matrícula va solo en "Quién soy", dentro del logo
+  const pie = `<div class="pie"><div class="logo${mat ? ' mat' : ''}"><img src="assets/logo/${d === 'frase' && !mat ? 'sello' : 'firma'}-${color}.svg" alt="">${mat ? `<span>${esc(mat)}</span>` : ''}</div>${dir ? `<div class="dir">${esc(dir)}</div>` : ''}</div>`;
   const tx = (extra = '') => `<div class="txt" id="st-txt">${S.volanta && !['arco', 'frase', 'tarjeta'].includes(d) ? `<div class="vol">${esc(S.volanta)}</div>` : ''}<h2 class="tit">${titHTML(S.titulo || 'Tu título')}</h2>${S.bajada ? `<div class="baj">${esc(S.bajada)}</div>` : ''}${extra}</div>`;
   st.innerHTML = {
     floral: () => curvas + flor('guirnalda-der') + tx() + pie,
@@ -136,8 +136,8 @@ function pintarStage() {
     arco: () => curvas + '<div class="aro"></div>' + ph + flor('hojas') + flor('bayas', 'b') + tx() + pie,
     entera: () => ph + '<div class="velo"></div>' + tx() + pie,
     tarjeta: () => curvas + flor('guirnalda-der') + flor('guirnalda-der', 'b') + ph + tx() +
-      `<div class="abajo"><div class="card"><b>${esc(M.nombre)}</b><span class="esp">Ginecología y sexología clínica</span>${S.conDatos ? [datos.horario, datos.direccion].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('') : ''}${mat ? `<span>${esc(mat)}</span>` : ''}</div>` +
-      `<img class="sello" src="assets/logo/sello-${color}.svg" alt=""></div>`
+      `<div class="abajo"><div class="card"><b>${esc(M.nombre)}</b>${ella ? '' : '<span class="esp">Ginecología y sexología clínica</span>'}${S.conDatos ? [datos.horario, datos.direccion].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('') : ''}${mat ? `<span>${esc(mat)}</span>` : ''}</div>` +
+      `<img class="sello" src="assets/logo/marca-${color}.svg" alt=""></div>`
   }[d]();
   $('frame').classList.toggle('foto', !!$('st-foto'));
   $('pista').textContent = $('st-foto') ? 'Arrastrá la foto para acomodarla' : '';
