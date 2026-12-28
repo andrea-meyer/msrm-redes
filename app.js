@@ -52,8 +52,8 @@ const DEV = {
   titulos: '- titulos: 3 títulos distintos para poner sobre la imagen. Máximo 7 palabras. Marcá con **dobles asteriscos** de 1 a 4 palabras seguidas para destacar. Sin emojis ni punto final.',
   bajadas: '- bajadas: 3 frases de apoyo de máximo 9 palabras. Sin emojis.',
   puntos: '- puntos: 3 ideas concretas del tema, de máximo 7 palabras cada una. Sin numerar.',
-  copys: '- copys: 3 versiones del texto de la publicación (una cercana, una informativa, una breve), de 250 a 600 caracteres. Primera línea con gancho. Párrafos cortos separados por una línea en blanco. Cierre con invitación a consultar o participar. Sin hashtags.',
-  hashtags: `- hashtags: de 6 a 9 en español. Podés elegir de: ${M.hashtagsSugeridos.join(' ')}. No repitas ${M.hashtagsFijos.join(' ')}.`
+  copys: '- copys: 3 versiones del texto de la publicación (una cercana, una informativa, una breve), de 250 a 600 caracteres. La primera línea nombra el tema con las palabras que usaría una paciente para buscarlo, y tiene gancho. Párrafos cortos separados por una línea en blanco. Cierre con invitación a consultar o participar. Sin hashtags.',
+  hashtags: `- hashtags: exactamente 3, en español y específicos del tema (nada genérico). Pueden salir de esta lista o ser otros: ${M.hashtagsSugeridos.join(' ')}. No repitas ${M.hashtagsFijos.join(' ')}.`
 };
 const PARTES = { pieza: ['titulos', 'bajadas', 'puntos'], publicacion: ['copys', 'hashtags'] };
 const lst = { type: 'ARRAY', items: { type: 'STRING' } }, ESQ = { titulos: lst, bajadas: lst, puntos: lst, copys: lst, hashtags: lst };
@@ -74,7 +74,7 @@ function aplicar(r) {
   guardar();
 }
 function ponerHashtags(extra) {
-  const v = new Set(); S.hashtags = [...M.hashtagsFijos, ...extra].filter(h => !v.has(h.toLowerCase()) && v.add(h.toLowerCase())).map(t => ({ t, on: true }));
+  const v = new Set(); S.hashtags = [...M.hashtagsFijos, ...extra].filter(h => !v.has(h.toLowerCase()) && v.add(h.toLowerCase())).slice(0, 5).map(t => ({ t, on: true })); // Instagram: hasta 5
 }
 const ocupado = {};
 async function generar(parte) {
@@ -94,7 +94,7 @@ function arranque() { // diseño, color y textos de ejemplo del tema elegido
   const a = area(), t = tema();
   Object.assign(S, { diseno: t?.diseno || a.diseno, tono: a.tono, volanta: a.id === 'frase' || a.id === 'fechas' ? '' : a.label, titulos: [], bajadas: [], copys: [], tab: 'diseno',
     titulo: t?.titulo || '', bajada: t?.bajada || '', puntos: [...(t?.puntos || [])], copy: t?.copy || '' });
-  ponerHashtags(M.hashtagsSugeridos.slice(0, 5));
+  ponerHashtags(t?.tags || a.tags);
   if (t?.foto) elegirFoto(t.foto, false); else if (S.foto !== 'propia') elegirFoto(S.diseno === 'tarjeta' ? 'dra-escritorio' : 'consultorio-ventana', false);
 }
 let masTemas = false;
@@ -319,7 +319,7 @@ on('b-clave', conectar); on('b-desconectar', () => { GEM.desconectar(); $('clave
 on('b-pedido', async () => { const ok = await copiar(sistema() + '\n\n' + pedidoTextos(Object.keys(DEV)) + '\n\nRespondé SOLO con un JSON válido con esas claves (titulos, bajadas, puntos, copys y hashtags son listas).'); if (ok) window.open('https://gemini.google.com/app', '_blank', 'noopener'); else toast('No pude copiar el pedido.'); });
 on('b-respuesta', () => { try { const r = GEM.parsear($('respuesta').value); if (!lista(r.titulos).length && !lista(r.copys).length) throw Error('La respuesta no trae títulos ni textos. Pedila de nuevo.'); aplicar(r); $('respuesta').value = ''; error('err-resp'); cerrar(); ir(2); } catch (e) { error('err-resp', e.message); } });
 on('b-guardar', guardarImagen); on('b-copiar', async () => toast(await copiar(textoFinal()) ? 'Texto copiado' : 'No pude copiar el texto'));
-const sumarHash = () => { const v = new Set(S.hashtags.map(h => h.t.toLowerCase())); hashtagsDe($('mas-hash').value).forEach(t => { if (!v.has(t.toLowerCase())) S.hashtags.push({ t, on: true }); }); $('mas-hash').value = ''; guardar(); pintarHash(); };
+const sumarHash = () => { const v = new Set(S.hashtags.map(h => h.t.toLowerCase())); hashtagsDe($('mas-hash').value).forEach(t => { if (!v.has(t.toLowerCase())) S.hashtags.push({ t, on: true }); }); $('mas-hash').value = ''; guardar(); pintarHash(); if (S.hashtags.filter(h => h.on).length > 5) toast('Conviene dejar 5 como máximo: tocá uno para sacarlo.'); };
 on('b-hash', sumarHash); $('mas-hash').addEventListener('keydown', e => { if (e.key === 'Enter') sumarHash(); });
 $('tema-libre').addEventListener('input', e => { // escribir un tema propio reemplaza al elegido; si se borra, vuelve el primero
   S.temaLibre = e.target.value; const hay = !!S.temaLibre.trim(); S.tema = hay ? 'otro' : area().temas[0].id; error('err-1'); guardar();
