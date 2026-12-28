@@ -25,6 +25,10 @@
 #stage .pie{position:absolute;left:92px;right:92px;bottom:var(--aba);display:flex;align-items:center;justify-content:space-between;gap:30px}
 #stage .pie img{height:122px;margin-left:-6px}
 #stage .pie .dir{text-align:right}
+/* logo con matrícula: tapa "Ginecología · Sexología" y pone el número en su lugar */
+#stage .logo{position:relative;flex:none}
+#stage .logo.mat img{clip-path:polygon(0 0,100% 0,100% 65%,25% 65%,25% 100%,0 100%)}
+#stage .logo.mat span{position:absolute;left:135px;top:79px;font-size:27px;line-height:1;font-weight:500;letter-spacing:.06em;white-space:nowrap}
 /* floral */
 #stage.floral .flor{right:-6px;top:-6px;width:470px}
 #stage.floral .txt{left:92px;width:760px;top:calc(var(--arr) + 210px);bottom:calc(var(--aba) + 170px);justify-content:flex-end}
@@ -50,12 +54,14 @@
 #stage.historia.tarjeta .flor{width:430px}#stage.historia.tarjeta .flor.b{width:380px}
 #stage.tarjeta .ph{width:380px;height:380px;border-radius:50%;left:350px;top:var(--arr);border:10px solid #fbf8f2}
 #stage.tarjeta .txt{left:130px;right:130px;top:calc(var(--arr) + 410px);height:350px;justify-content:center;text-align:center}
-#stage.tarjeta .card{position:absolute;left:130px;right:130px;top:calc(var(--arr) + 790px);background:#fff;color:#23463a;border-radius:34px;padding:46px 40px;text-align:center}
+#stage.tarjeta .abajo{position:absolute;left:130px;right:130px;top:calc(var(--arr) + 790px);bottom:0;display:flex;flex-direction:column;align-items:center}
+#stage.historia.tarjeta .abajo{bottom:var(--aba)}
+#stage.tarjeta .card{width:100%;background:#fff;color:#23463a;border-radius:34px;padding:46px 40px;text-align:center}
 #stage.tarjeta .card b{display:block;font-weight:600;font-size:43px;line-height:1.2}
 #stage.tarjeta .card span{display:block;font-size:34px;margin-top:10px}
 #stage.tarjeta .card .esp{color:#96265a;font-family:Cormorant,serif;font-style:italic;font-size:41px;font-weight:600;margin-top:4px}
-#stage.tarjeta .sello{position:absolute;right:84px;bottom:var(--aba);width:186px}
-#stage.tarjeta.feed .sello{bottom:22px;width:172px}
+#stage.tarjeta .sello{width:200px;margin:auto}
+#stage.tarjeta.feed .sello{width:158px}
 /* puntos */
 #stage.puntos .flor{right:-6px;top:-6px;width:330px}
 #stage.historia.puntos .flor{width:430px}

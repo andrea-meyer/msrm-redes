@@ -49,6 +49,7 @@ window.MSRM_MARCA = {
     'Tiene capacitación en terapia cognitiva. Es un complemento: mencionarla solo si ayuda al tema (ansiedad, autoexigencia, miedos, hábitos).',
     'Atiende en Consultorios de la Pérgola, Espora 43, Ramos Mejía, Buenos Aires.',
     'La Pérgola es solo consultorio, no una clínica: ahí no se hacen partos, internaciones ni guardia. En temas de obstetricia, informar e invitar a consultar, sin ofrecer partos ni decir dónde atiende partos.',
+    'Los turnos de La Pérgola y las recetas se piden desde el link de la bio de Instagram, no por mensaje directo.',
     'Atención empática, inclusiva y basada en la evidencia científica.'
   ],
 
@@ -60,7 +61,7 @@ window.MSRM_MARCA = {
   ],
 
   cierres: [
-    'Pedí tu turno por mensaje directo 📅',
+    'Pedí tu turno desde el link de la bio 📅',
     'Si te pasa, consultá. Hablarlo es el primer paso 💬',
     'Guardá esta publicación y compartila con quien la necesite 🌸'
   ]
@@ -80,7 +81,7 @@ window.MSRM_AREAS = [
     temas: [
       { id: 'control', label: 'Control anual', titulo: 'Tu control anual **también es cuidarte**', bajada: 'Una vez al año, aunque te sientas bien.',
         puntos: ['Revisar tu salud ginecológica', 'Ver qué estudios te corresponden', 'Hacer todas tus preguntas'],
-        copy: 'El control ginecológico no es solo para cuando algo molesta 🌿\n\nEs un espacio para revisar cómo estás, ver qué estudios te corresponden según tu edad y tu historia, y preguntar todo lo que quieras.\n\n¿Hace cuánto que no te hacés un control? Pedí tu turno por mensaje directo 📅' },
+        copy: 'El control ginecológico no es solo para cuando algo molesta 🌿\n\nEs un espacio para revisar cómo estás, ver qué estudios te corresponden según tu edad y tu historia, y preguntar todo lo que quieras.\n\n¿Hace cuánto que no te hacés un control? Pedí tu turno desde el link de la bio 📅' },
       { id: 'pap', label: 'PAP y HPV', titulo: 'PAP y HPV: **prevenir** es simple', bajada: 'Un control a tiempo hace la diferencia.',
         puntos: ['El HPV es muy frecuente', 'Casi siempre no da síntomas', 'El PAP y el test de HPV ayudan a detectar a tiempo'],
         copy: 'El HPV es un virus muy frecuente y la mayoría de las veces no da síntomas. Por eso los controles son tan importantes.\n\nEl PAP y el test de HPV permiten detectar lesiones a tiempo, antes de que se conviertan en un problema mayor. Cuál te corresponde y cada cuánto depende de tu edad y de tu historia.\n\nConsultá y lo vemos juntas 🌸' },
@@ -135,8 +136,8 @@ window.MSRM_AREAS = [
     escenas: ['Consultorio luminoso y blanco con una planta y flores rosadas', 'Escritorio ordenado con flores, luz natural'],
     mas: ['Cómo pedir turno', 'Qué traer a la consulta', 'Turnos disponibles', 'Cambio de horario', 'Vacaciones', 'Confidencialidad'],
     temas: [
-      { id: 'turnos', label: 'Turnos y horarios', titulo: 'Ginecología **y sexología**', bajada: 'Reservá tu turno por mensaje.', puntos: ['Control ginecológico', 'Sexología clínica', 'Terapia cognitiva conductual'],
-        copy: 'Te espero en el consultorio 🌸\n\n📍 Espora 43, Ramos Mejía\n📅 Lunes de 13:30 a 16:30 h\n\nGinecología, sexología clínica y terapia cognitiva conductual, en un espacio de escucha y sin juicios.\n\nPedí tu turno por mensaje directo.' },
+      { id: 'turnos', label: 'Turnos y horarios', titulo: 'Ginecología **y sexología**', bajada: 'Pedí tu turno desde el link de la bio.', puntos: ['Control ginecológico', 'Sexología clínica', 'Terapia cognitiva conductual'],
+        copy: 'Te espero en el consultorio 🌸\n\n📍 Espora 43, Ramos Mejía\n📅 Lunes de 13:30 a 16:30 h\n\nGinecología, sexología clínica y terapia cognitiva conductual, en un espacio de escucha y sin juicios.\n\nPedí tu turno desde el link de la bio.' },
       { id: 'quien-soy', label: 'Quién soy', titulo: 'Hola, soy **María Silvia**', bajada: 'Ginecóloga, obstetra y sexóloga clínica.', foto: 'dra-escritorio', diseno: 'arco', puntos: ['Médica de la UBA', 'Más de 20 años de trayectoria', 'Una mirada integral y sin juicios'],
         copy: 'Hola, soy María Silvia Romero Meyer 🌿\n\nSoy médica egresada de la UBA y hace más de 20 años que acompaño la salud de las mujeres. Me formé en ginecología, obstetricia y sexología clínica, y sumé la terapia cognitiva porque creo en una mirada integral: cuerpo, emociones y vínculos.\n\nEn esta cuenta vas a encontrar información clara y sin tabúes. ¿De qué tema te gustaría que hable?' },
       { id: 'primera-consulta', label: 'Primera consulta', titulo: 'Tu primera consulta, **sin nervios**', bajada: 'Todo se conversa antes.', diseno: 'puntos', puntos: ['Traé tus estudios anteriores', 'Anotá tus dudas', 'Contame qué necesitás, a tu ritmo'],
