@@ -20,7 +20,7 @@ window.MSRM_MARCA = {
   datos: {
     direccion: 'Espora 43, Ramos Mejía',
     horario: 'Lunes de 13:30 a 16:30 h',
-    matricula: 'MP 331522'
+    matricula: 'MP 331522 | MN 106043'
   },
 
   voz: [
@@ -38,6 +38,7 @@ window.MSRM_MARCA = {
     'No inventar estadísticas, estudios, fechas, precios, coberturas ni datos de la doctora.',
     'Solo información con consenso médico. Ante la duda, decirlo de forma general e invitar a consultar.',
     'Aclarar que cada caso es distinto cuando el tema lo pida. La publicación no reemplaza la consulta.',
+    'No nombrar hospitales ni otros lugares de trabajo, y no decir que atiende en un hospital: el único lugar que se menciona es Consultorios de la Pérgola.',
     'No contar casos de pacientes ni inventar testimonios.',
     'Nada explícito ni con doble sentido: tiene que poder publicarse en Instagram.'
   ],
@@ -48,6 +49,7 @@ window.MSRM_MARCA = {
     'Hizo la residencia completa en tocoginecología, con formación en embarazo de alto riesgo.',
     'Tiene capacitación en terapia cognitiva. Es un complemento: mencionarla solo si ayuda al tema (ansiedad, autoexigencia, miedos, hábitos).',
     'Atiende en Consultorios de la Pérgola, Espora 43, Ramos Mejía, Buenos Aires.',
+    'En La Pérgola también atiende consultas y controles de embarazo.',
     'La Pérgola es solo consultorio, no una clínica: ahí no se hacen partos, internaciones ni guardia. En temas de obstetricia, informar e invitar a consultar, sin ofrecer partos ni decir dónde atiende partos.',
     'Los turnos de La Pérgola y las recetas se piden desde el link de la bio de Instagram, no por mensaje directo.',
     'Atención empática, inclusiva y basada en la evidencia científica.'
@@ -137,8 +139,8 @@ window.MSRM_AREAS = [
     escenas: ['Consultorio luminoso y blanco con una planta y flores rosadas', 'Escritorio ordenado con flores, luz natural'],
     mas: ['Cómo pedir turno', 'Qué traer a la consulta', 'Turnos disponibles', 'Cambio de horario', 'Vacaciones', 'Confidencialidad'],
     temas: [
-      { id: 'turnos', tags: ['#Ginecóloga', '#Sexóloga', '#ZonaOeste'], label: 'Turnos y horarios', titulo: 'Ginecología **y sexología**', bajada: 'Pedí tu turno desde el link de la bio.', puntos: ['Control ginecológico', 'Sexología clínica', 'Terapia cognitiva conductual'],
-        copy: 'Turnos de ginecología y sexología en Ramos Mejía 🌸\n\n📍 Espora 43, Ramos Mejía\n📅 Lunes de 13:30 a 16:30 h\n\nGinecología, sexología clínica y terapia cognitiva conductual, en un espacio de escucha y sin juicios.\n\nPedí tu turno desde el link de la bio.' },
+      { id: 'turnos', tags: ['#Ginecóloga', '#Sexóloga', '#ZonaOeste'], label: 'Turnos y horarios', titulo: 'Ginecología, obstetricia **y sexología**', bajada: 'Pedí tu turno desde el link de la bio.', puntos: ['Control ginecológico', 'Control del embarazo', 'Sexología clínica'],
+        copy: 'Turnos de ginecología, obstetricia y sexología en Ramos Mejía 🌸\n\n📍 Espora 43, Ramos Mejía\n📅 Lunes de 13:30 a 16:30 h\n\nControles ginecológicos, consultas de embarazo y sexología clínica, en un espacio de escucha y sin juicios.\n\nPedí tu turno desde el link de la bio.' },
       { id: 'quien-soy', tags: ['#Ginecóloga', '#Obstetra', '#Sexóloga'], label: 'Quién soy', titulo: 'Hola, soy **María Silvia**', bajada: 'Ginecóloga, obstetra y sexóloga clínica.', foto: 'dra-escritorio', diseno: 'arco', puntos: ['Médica de la UBA', 'Más de 20 años de trayectoria', 'Una mirada integral y sin juicios'],
         copy: 'Hola, soy María Silvia Romero Meyer 🌿\n\nSoy médica egresada de la UBA y hace más de 20 años que acompaño la salud de las mujeres. Me formé en ginecología, obstetricia y sexología clínica, y sumé la terapia cognitiva porque creo en una mirada integral: cuerpo, emociones y vínculos.\n\nEn esta cuenta vas a encontrar información clara y sin tabúes. ¿De qué tema te gustaría que hable?' },
       { id: 'primera-consulta', tags: ['#PrimeraConsulta', '#Ginecóloga', '#SaludDeLaMujer'], label: 'Primera consulta', titulo: 'Tu primera consulta, **sin nervios**', bajada: 'Todo se conversa antes.', diseno: 'puntos', puntos: ['Traé tus estudios anteriores', 'Anotá tus dudas', 'Contame qué necesitás, a tu ritmo'],

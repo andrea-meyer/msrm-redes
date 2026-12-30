@@ -136,7 +136,7 @@ function pintarStage() {
     arco: () => curvas + '<div class="aro"></div>' + ph + flor('hojas') + flor('bayas', 'b') + tx() + pie,
     entera: () => ph + '<div class="velo"></div>' + tx() + pie,
     tarjeta: () => curvas + flor('guirnalda-der') + flor('guirnalda-der', 'b') + ph + tx() +
-      `<div class="abajo"><div class="card"><b>${esc(M.nombre)}</b>${ella ? '' : '<span class="esp">Ginecología y sexología clínica</span>'}${S.conDatos ? [datos.horario, datos.direccion].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('') : ''}${mat ? `<span>${esc(mat)}</span>` : ''}</div>` +
+      `<div class="abajo"><div class="card"><b>${esc(M.nombre)}</b>${ella ? '' : '<span class="esp">Ginecología, obstetricia y sexología</span>'}${S.conDatos ? [datos.horario, datos.direccion].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('') : ''}${mat ? `<span>${esc(mat)}</span>` : ''}</div>` +
       `<img class="sello" src="assets/logo/marca-${color}.svg" alt=""></div>`
   }[d]();
   $('frame').classList.toggle('foto', !!$('st-foto'));
@@ -337,6 +337,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); })
 // ---------- Arranque ----------
 (async () => {
   try { S = { ...inicial(), ...JSON.parse(localStorage.getItem(LS) || '{}') }; datos = { ...datos, ...JSON.parse(localStorage.getItem(LSD) || '{}') }; } catch {}
+  if (!datos.matricula || datos.matricula === 'MP 331522') datos.matricula = M.datos.matricula; // celulares que guardaron el dato viejo, sin la MN
   if (!AREAS.some(a => a.id === S.area)) { S.area = AREAS[0].id; if (S.paso === 1 && !S.temaLibre) S.tema = AREAS[0].temas[0].id; } // borrador de un área que ya no está
   propia = await idbGet('foto') || null; if (S.foto === 'propia' && !propia) S.foto = 'consultorio-ventana';
   pintarIA(); ir(S.paso); document.fonts.ready.then(() => S.paso === 2 && pintarStage());
